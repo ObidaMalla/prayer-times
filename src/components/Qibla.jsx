@@ -1,4 +1,4 @@
-import { useRef } from "react"; // لحفظ زاوية الدوران بين كل render والتاني
+import { useEffect, useRef } from "react"; // لحفظ مراجع القرص والزاوية المتراكمة خارج الريندر
 import { Alert, Box, Button, CircularProgress, Typography } from "@mui/material"; // مكونات MUI
 import { useQibla } from "../hooks/useQibla"; // زاوية القبلة
 import { useCompass } from "../hooks/useCompass"; // اتجاه الموبايل
@@ -10,16 +10,29 @@ const ticks = Array.from({ length: 72 }, (_, i) => i * 5);
 
 // حروف الاتجاهات وزاوية كل واحد
 const directions = [
-  { label: "ش", angle: 0 },   // شمال
-  { label: "ق", angle: 90 },  // شرق
-  { label: "ج", angle: 180 }, // جنوب
-  { label: "غ", angle: 270 }, // غرب
+  { label: "شمال", angle: 0 },   // شمال
+  { label: "شرق", angle: 90 },  // شرق
+  { label: "جنوب", angle: 180 }, // جنوب
+  { label: "غرب", angle: 270 }, // غرب
 ];
 
 export default function Qibla() {
   const { data: qibla, isPending, isError, refetch } = useQibla(); // data منسميها qibla
   const { heading, start } = useCompass(); // الاتجاه ودالة التشغيل
-  const rotation = useRef(0); // زاوية القرص المتراكمة (لازم تكون قبل أي return)
+
+  const discRef = useRef(null); // مرجع عنصر القرص المتحرك داخل SVG
+  const rotationRef = useRef(0); // زاوية القرص المتراكمة
+
+  // تحديث الدوران خارج الريندر ومن أقصر طريق لتفادي أخطاء React Compiler/ESLint
+  useEffect(() => {
+    const target = -(heading ?? 0); // القرص بيلف عكس الموبايل
+    const step = ((((target - rotationRef.current) % 360) + 540) % 360) - 180; // الفرق بين -180 و 180
+    rotationRef.current += step;
+
+    if (discRef.current) {
+      discRef.current.style.transform = `rotate(${rotationRef.current}deg)`;
+    }
+  }, [heading]);
 
   if (isPending) { // لسا عم يحمل
     return (
@@ -37,11 +50,6 @@ export default function Qibla() {
       </Alert>
     );
   }
-
-  // منلف القرص من أقصر طريق، مشان ما يبرم دورة كاملة لما يقطع من 359 لـ 0
-  const target = -(heading ?? 0); // القرص بيلف عكس الموبايل
-  const step = ((((target - rotation.current) % 360) + 540) % 360) - 180; // الفرق بين -180 و 180
-  rotation.current += step;
 
   // كم درجة باقي لحتى تواجه القبلة
   const off = heading === null ? null : Math.abs((((qibla - heading) % 360) + 540) % 360 - 180);
@@ -83,7 +91,14 @@ export default function Qibla() {
         <circle cx="150" cy="150" r="118" fill="none" stroke={GOLD} strokeOpacity="0.25" />
 
         {/* القرص المتحرك: كل شي جواه بيلف مع بعض */}
-        <g style={{ transform: `rotate(${rotation.current}deg)`, transformOrigin: "150px 150px", transition: "transform 0.2s linear" }}>
+        <g
+          ref={discRef}
+          style={{
+            transform: "rotate(0deg)",
+            transformOrigin: "150px 150px",
+            transition: "transform 0.2s linear",
+          }}
+        >
           {/* خطوط الدرجات، وكل 45 درجة خط أطول */}
           {ticks.map((angle) => (
             <line
@@ -142,7 +157,15 @@ export default function Qibla() {
           <Button
             variant="contained"
             onClick={start}
-            sx={{ marginTop: 2, paddingX: 4, borderRadius: 10, fontWeight: "bold", backgroundColor: GOLD, color: "#29231c", "&:hover": { backgroundColor: "#ffd782" } }}
+            sx={{
+              marginTop: 2,
+              paddingX: 4,
+              borderRadius: 10,
+              fontWeight: "bold",
+              backgroundColor: GOLD,
+              color: "#29231c",
+              "&:hover": { backgroundColor: "#ffd782" },
+            }}
           >
             تشغيل البوصلة
           </Button>
