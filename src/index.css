@@ -1,0 +1,29 @@
+/* منعرّف المتغيرين كألوان، مشان المتصفح يقدر ينتقل بينهم بنعومة */
+@property --sky-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #29231c;
+}
+
+@property --sky-bottom {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #29231c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  /* تدرج من فوق لتحت */
+  background: linear-gradient(var(--sky-top), var(--sky-bottom)) fixed;
+  transition: --sky-top 2s, --sky-bottom 2s;
+}
+
+/* لون لكل فترة */
+body[data-period="Fajr"]    { --sky-top: #14213d; --sky-bottom: #3d5a98; } /* أزرق */
+body[data-period="Sunrise"] { --sky-top: #2d5b85; --sky-bottom: #a8642f; } /* شروق */
+body[data-period="Dhuhr"]   { --sky-top: #1d6fa5; --sky-bottom: #3f7f96; } /* نهار */
+body[data-period="Asr"]     { --sky-top: #5b6c7d; --sky-bottom: #8a5a2b; } /* عصر */
+body[data-period="Maghrib"] { --sky-top: #4a2a5e; --sky-bottom: #b4532a; } /* برتقالي */
+body[data-period="Isha"]    { --sky-top: #05070f; --sky-bottom: #1b2447; } /* ليل */
