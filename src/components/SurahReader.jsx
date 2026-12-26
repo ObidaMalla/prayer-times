@@ -38,7 +38,7 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
 
   // الأزرار: صفحة، وإذا خلصت الصفحات فسورة
   const goNext = () => {
-    if (!isLastPage) swiperRef.current.slideNext(); // نفس حركة السحب
+    if (!isLastPage) swiperRef.current.slideNext();
     else if (!isLastSurah) onNext();
   };
 
@@ -47,14 +47,13 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
     else if (!isFirstSurah) onPrevious();
   };
 
-  // إذا سحبت بعد آخر صفحة أو قبل أول وحدة، مننتقل للسورة التانية
+  // السحب بعد آخر صفحة أو قبل أول وحدة بينقلك لسورة تانية
   const handleTouchEnd = (swiper) => {
     const { startX, currentX, startY, currentY } = swiper.touches;
-    const dx = currentX - startX; // المسافة الأفقية
-    const dy = currentY - startY; // العمودية
+    const dx = currentX - startX;
+    const dy = currentY - startY;
     if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy)) return; // مو سحب أفقي
 
-    // بالعربي: السحب لليمين يعني لقدام
     if (dx > 0 && swiper.isEnd && !isLastSurah) onNext();
     if (dx < 0 && swiper.isBeginning && !isFirstSurah) onPrevious();
   };
@@ -92,18 +91,28 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
       </Stack>
 
       <Swiper
-        dir="rtl" // الصفحة التالية على اليسار، متل المصحف
-        initialSlide={startAtEnd ? pages.length - 1 : 0} // من وين منبلش
-        spaceBetween={6} // خط فاصل بين الصفحتين
-        onSwiper={(swiper) => (swiperRef.current = swiper)} // منحفظ نسخة منه
-        onSlideChange={(swiper) => setIndex(swiper.activeIndex)} // منحدّث رقم الصفحة
+        dir="rtl"
+        autoHeight // ⭐ طول الصندوق حسب الصفحة المعروضة
+        initialSlide={startAtEnd ? pages.length - 1 : 0}
+        spaceBetween={6}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          // ⭐ لما يحمل خط المصحف بيتغير طول النص، فمنعيد الحساب
+          document.fonts.ready.then(() => {
+            if (!swiper.destroyed) swiper.updateAutoHeight();
+          });
+        }}
+        onSlideChange={(swiper) => {
+          setIndex(swiper.activeIndex);
+          window.scrollTo({ top: 0, behavior: "smooth" }); // ⭐ الصفحة الجديدة من أولها
+        }}
         onTouchEnd={handleTouchEnd}
       >
-        {/* كل صفحة من المصحف شريحة لحالها، وكلهم جاهزين جنب بعض */}
         {pages.map((page, i) => (
-          <SwiperSlide key={page} style={{ height: "auto" }}>
-            {/* ورقة المصحف: لون كريمي وكتابة غامقة */}
-            <Box sx={{ height: "100%", boxSizing: "border-box", padding: { xs: 2, md: 5 }, borderRadius: 3, backgroundColor: "#f5efdc", color: "#1d1a14", border: "3px double #9a7b3f" }}>
+          // ⭐ شلنا style={{ height: "auto" }}
+          <SwiperSlide key={page}>
+            {/* ⭐ شلنا height: "100%"، فالورقة على قد آياتها */}
+            <Box sx={{ padding: { xs: 2, md: 5 }, borderRadius: 3, backgroundColor: "#f5efdc", color: "#1d1a14", border: "3px double #9a7b3f" }}>
               {hasBasmala && i === 0 && (
                 <Typography sx={{ fontFamily: QURAN_FONT, fontSize: 28 }}>
                   بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
@@ -112,7 +121,7 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
 
               <Box sx={{ fontFamily: QURAN_FONT, fontSize: { xs: 24, md: 30 }, lineHeight: 2.6, textAlign: "justify", textAlignLast: "center" }}>
                 {data.ayahs
-                  .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
+                  .filter((ayah) => ayah.page === page)
                   .map((ayah) => (
                     <span key={ayah.number}>
                       {hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text}
