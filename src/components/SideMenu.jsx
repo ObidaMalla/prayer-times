@@ -7,7 +7,7 @@ const pages = [
   { key: "times", label: "🕌 أوقات الصلاة" },
   { key: "qibla", label: "🕋 القبلة" },
   { key: "quran", label: "📖 القرآن الكريم" },
-];
+{ key: "favorites", label: "⭐ آياتي المفضلة" },];
 
 export default function SideMenu({ page, onSelect }) {
   const [open, setOpen] = useState(false); // مسكرة بالبداية

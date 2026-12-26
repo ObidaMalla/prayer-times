@@ -3,6 +3,7 @@ import { Alert, Button, CircularProgress } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useSurah } from "../hooks/useQuran";
+import { useFavorites } from "../hooks/useFavorites"; // ⭐ المفضلة
 import "./SurahReader.css";
 
 // منرمي أول 4 كلمات (البسملة)، والباقي بيضل بتشكيله
@@ -10,16 +11,19 @@ const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
 export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrevious }) {
   const { data, isPending, isError, refetch } = useSurah(number);
+  const { isFavorite, toggleFavorite } = useFavorites(); // ⭐
   const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
   const swiperRef = useRef(null); // مشان الأزرار تتحكم بالـ Swiper
 
   // أرقام صفحات السورة بدون تكرار
   const pages = data ? [...new Set(data.ayahs.map((a) => a.page))] : [];
   const pageIndex = index === -1 ? pages.length - 1 : index;
-  // أجزاء الصفحة المعروضة (Set بيشيل المكرر، لأن ممكن صفحة فيها جزئين)
+
+  // أجزاء الصفحة المعروضة (ممكن صفحة فيها جزئين)
   const juz = data
     ? [...new Set(data.ayahs.filter((a) => a.page === pages[pageIndex]).map((a) => a.juz))]
     : [];
+
   const hasBasmala = number !== 1 && number !== 9; // الفاتحة والتوبة لا
   const isFirstPage = pageIndex === 0;
   const isLastPage = pageIndex === pages.length - 1;
@@ -72,12 +76,10 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
       <h2 className="reader__title">{data.name}</h2>
 
       {/* معلومات السورة */}
-            {/* معلومات السورة */}
       <div className="reader__chips">
         <span>سورة رقم {data.number}</span>
         <span>عدد الآيات: {data.numberOfAyahs}</span>
         <span>{data.revelationType === "Meccan" ? "🕋 مكية" : "🕌 مدنية"}</span>
-        {/* بتتغير لما تقلّب لصفحة من جزء تاني */}
         <span>📖 الجزء {juz.join(" و ")}</span>
       </div>
 
@@ -108,12 +110,33 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
               <div className="reader__ayahs">
                 {data.ayahs
                   .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
-                  .map((ayah) => (
-                    <span key={ayah.number}>
-                      {hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text}
-                      <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
-                    </span>
-                  ))}
+                  .map((ayah) => {
+                    // ⭐ نص الآية بدون البسملة
+                    const text = hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text;
+                    const saved = isFavorite(ayah.number); // ⭐ محفوظة؟
+
+                    return (
+                      <span key={ayah.number}>
+                        {text}
+                        <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
+                        {/* ⭐ زر المفضلة */}
+                        <button
+                          className="reader__fav"
+                          aria-label={saved ? "إزالة من المفضلة" : "إضافة للمفضلة"}
+                          onClick={() =>
+                            toggleFavorite({
+                              id: ayah.number, // رقمها بالقرآن كله، ما بيتكرر
+                              text,
+                              surahName: data.name,
+                              numberInSurah: ayah.numberInSurah,
+                            })
+                          }
+                        >
+                          {saved ? "★" : "☆"}
+                        </button>
+                      </span>
+                    );
+                  })}
               </div>
             </div>
           </SwiperSlide>
