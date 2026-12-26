@@ -7,7 +7,7 @@ const pages = [
   { key: "times", label: "🕌 أوقات الصلاة" },
   { key: "qibla", label: "🕋 القبلة" },
   { key: "quran", label: "📖 القرآن الكريم" },
-  { key: "favorites", label: "★ السور المفضلة" },
+  { key: "favorites", label: "⭐ آياتي المفضلة" },
 ];
 
 export default function SideMenu({ page, onSelect }) {
@@ -16,9 +16,20 @@ export default function SideMenu({ page, onSelect }) {
   return (
     <>
       {/* زر ثابت بالزاوية */}
-      <button className="menu-button" aria-label="القائمة" onClick={() => setOpen(true)}>☰</button>
+      <button
+        className="menu-button"
+        aria-label="القائمة"
+        onClick={() => setOpen(true)}
+      >
+        ☰
+      </button>
 
-      <Drawer anchor="right" open={open} onClose={() => setOpen(false)} slotProps={{ paper: { className: "menu" } }}>
+      <Drawer
+        anchor="right"
+        open={open}
+        onClose={() => setOpen(false)}
+        slotProps={{ paper: { className: "menu" } }}
+      >
         <nav dir="rtl">
           {pages.map((item) => (
             <button

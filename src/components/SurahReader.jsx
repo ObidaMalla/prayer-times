@@ -1,17 +1,31 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Alert, Button, CircularProgress } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useSurah } from "../hooks/useQuran";
+import { useLocalStorage } from "../hooks/useLocalStorage"; // لحفظ شكل القراءة
 import "./SurahReader.css";
 
 // منرمي أول 4 كلمات (البسملة)، والباقي بيضل بتشكيله
 const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
+// أشكال القراءة التلاتة
+const modes = [
+  { key: "normal", label: "عادي" },
+  { key: "stripes", label: "أبيض ورمادي" },
+  { key: "colors", label: "ملوّن" },
+];
+
 export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrevious }) {
   const { data, isPending, isError, refetch } = useSurah(number);
+  const [mode, setMode] = useLocalStorage("readMode", "normal"); // الشكل المختار
   const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
   const swiperRef = useRef(null); // مشان الأزرار تتحكم بالـ Swiper
+
+  // لما يتغير الشكل منعيد حساب طول الصفحة
+  useEffect(() => {
+    if (swiperRef.current && !swiperRef.current.destroyed) swiperRef.current.updateAutoHeight();
+  }, [mode]);
 
   // أرقام صفحات السورة بدون تكرار
   const pages = data ? [...new Set(data.ayahs.map((a) => a.page))] : [];
@@ -69,7 +83,8 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
   }
 
   return (
-    <div className="reader">
+    // الكلاس التاني بيحدد الشكل: reader--normal أو stripes أو colors
+    <div className={`reader reader--${mode}`}>
       <button className="reader__back" onClick={onBack}>→ رجوع للفهرس</button>
       <h2 className="reader__title">{data.name}</h2>
 
@@ -79,6 +94,15 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
         <span>عدد الآيات: {data.numberOfAyahs}</span>
         <span>{data.revelationType === "Meccan" ? "🕋 مكية" : "🕌 مدنية"}</span>
         <span>📖 الجزء {juz.join(" و ")}</span>
+      </div>
+
+      {/* المربعات التلاتة */}
+      <div className="reader__modes">
+        {modes.map((m) => (
+          <button key={m.key} className={mode === m.key ? "active" : ""} onClick={() => setMode(m.key)}>
+            {m.label}
+          </button>
+        ))}
       </div>
 
       <Swiper
@@ -109,7 +133,11 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
                 {data.ayahs
                   .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
                   .map((ayah) => (
-                    <span key={ayah.number}>
+                    // tone من 0 لـ 4: باقي القسمة على 5، فالألوان بتتكرر
+                    <span
+                      key={ayah.number}
+                      className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""}`}
+                    >
                       {hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text}
                       <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
                     </span>
