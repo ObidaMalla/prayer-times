@@ -1,2 +1,5 @@
 /* توسيط عمودي، وفراغ مشان زر القائمة */
-.app { display: flex; align-items: center; min-height: 100vh; padding: 72px 0; box-sizing: border-box; }
+.app { display: flex; align-items: center; min-height: 100vh; padding: 72px 0; }
+
+/* min-width: 0 بيمنع المحتوى يوسّع الحاوية أكتر من الشاشة */
+.app .MuiContainer-root { min-width: 0; padding-left: 16px; padding-right: 16px; }

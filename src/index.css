@@ -34,3 +34,15 @@ body[data-period="Isha"]    { --sky-top: #05070f; --sky-bottom: #1b2447; } /* ل
 html, body {
   overscroll-behavior-x: none;
 }
+
+/* الـ padding والإطار بينحسبوا جوا العرض، مو زيادة عليه */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ما منسمح لشي يطلع برا الشاشة بالعرض */
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
