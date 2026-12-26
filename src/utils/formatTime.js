@@ -4,7 +4,7 @@ export function formatTime(time) {
   const [hours, minutes] = time.split(":").map(Number);
 
   // من 12 وطالع يعني بعد الظهر
-  const period = hours >= 12 ? "PM" : "AM";
+  const period = hours >= 12 ? "مساءً" : "صباحاً";
 
   // باقي القسمة على 12: الـ 17 بتصير 5
   // و || 12 مشان الـ 0 والـ 12 يطلعوا 12

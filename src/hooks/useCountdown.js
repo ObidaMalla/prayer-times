@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-
+import { formatTime } from "../utils/formatTime";
 // منحول الوقت لثواني مشان يسهل الطرح: "01:00" تصير 3600
 function toSeconds(time) {
   const [h, m, s = 0] = time.split(":").map(Number);
@@ -48,11 +48,13 @@ export function useCountdown(prayers, timings, timezone) {
     }),
 
     // en-US مشان تطلع AM/PM متل الكروت
-    time: now.toLocaleTimeString("en-US", {
+   time: formatTime(
+    now.toLocaleTimeString("en-GB", {
       timeZone: timezone,
-      hour: "numeric",
+      hour: "2-digit",
       minute: "2-digit",
-    }),
+    })
+  ),
   };
 
   // البيانات لسا ما وصلت

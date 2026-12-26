@@ -1,59 +1,47 @@
-import { useState } from "react";  
-import { Drawer, IconButton, List, ListItemButton, ListItemText } from "@mui/material"; // مكونات القائمة
+import { useState } from "react";
+import { Drawer, IconButton, List, ListItemButton, ListItemText } from "@mui/material";
 
-const pages = [ // خيارات القائمة
-  { key: "times", label: "🕌 أوقات الصلاة" }, // key للكود، label للعرض
+// خيارات القائمة: key للكود، label للعرض
+const pages = [
+  { key: "times", label: "🕌 أوقات الصلاة" },
   { key: "qibla", label: "🕋 القبلة" },
+  { key: "quran", label: "📖 القرآن الكريم" },
 ];
 
-export default function SideMenu({ page, onSelect }) { // الصفحة الحالية ودالة تغييرها
-  const [open, setOpen] = useState(false); // القائمة مسكرة بالبداية
+export default function SideMenu({ page, onSelect }) {
+  const [open, setOpen] = useState(false); // مسكرة بالبداية
 
   return (
-    <> {/* Fragment */}
-      <IconButton // زر الفتح
-        aria-label="القائمة" // اسم لقارئ الشاشة
-        onClick={() => setOpen(true)} // بيفتح القائمة
-        sx={{
-          position: "fixed", // ثابت حتى مع الـ scroll
-          top: 12, // البعد من فوق
-          right: 12, // البعد من اليمين
-          color: "#ffd782", // لون الرمز
-          backgroundColor: "#15110d", // خلفية الزر
-          width: 48, // العرض
-          height: 48, // الارتفاع
-          "&:hover": { backgroundColor: "#3a3128" }, // لون عند مرور الماوس
-        }}
+    <>
+      {/* زر ثابت بالزاوية */}
+      <IconButton
+        aria-label="القائمة"
+        onClick={() => setOpen(true)}
+        sx={{ position: "fixed", top: 12, right: 12, zIndex: 10, width: 48, height: 48, color: "#ffd782", backgroundColor: "#15110d", "&:hover": { backgroundColor: "#3a3128" } }}
       >
         ☰
       </IconButton>
 
-      <Drawer // القائمة الجانبية
-        anchor="right" // بتطلع من اليمين
-        open={open} // مفتوحة أو لا
+      {/* القائمة الجانبية من اليمين */}
+      <Drawer
+        anchor="right"
+        open={open}
         onClose={() => setOpen(false)} // بتتسكر لما تكبس براتها
-        slotProps={{ // تنسيق الأجزاء الداخلية
-          paper: { // لوح القائمة نفسه
-            sx: {
-              width: { xs: "70%", md: "20%" }, // موبايل 70%، شاشة كبيرة 20%
-              minWidth: { md: 240 }, // أقل عرض 240px
-              backgroundColor: "#29231c", // اللون
-              color: "white", // لون الكتابة
-            },
-          },
+        slotProps={{
+          paper: { sx: { width: { xs: "70%", md: "20%" }, minWidth: { md: 240 }, backgroundColor: "#29231c", color: "white" } },
         }}
       >
-        <List dir="rtl"> {/* قائمة من اليمين لليسار */}
-          {pages.map((item) => ( // عنصر لكل صفحة
+        <List dir="rtl">
+          {pages.map((item) => (
             <ListItemButton
-              key={item.key} // معرّف فريد
+              key={item.key}
               selected={page === item.key} // تمييز الصفحة الحالية
               onClick={() => {
                 onSelect(item.key); // منغير الصفحة
                 setOpen(false); // ومنسكر القائمة
               }}
             >
-              <ListItemText primary={item.label} sx={{ textAlign: "right" }} /> {/* النص */}
+              <ListItemText primary={item.label} sx={{ textAlign: "right" }} />
             </ListItemButton>
           ))}
         </List>

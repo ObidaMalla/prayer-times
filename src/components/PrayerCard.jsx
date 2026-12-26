@@ -64,7 +64,7 @@ export default function PrayerCard({ name, time, image, color, isNow }) {
           {/* الوقت: ltr مشان ما تنقلب AM/PM */}
           <Typography
             variant="h6"
-            dir="ltr"
+            dir="rtl"
             sx={{ fontWeight: "bold", whiteSpace: "nowrap" }}
           >
             {time}

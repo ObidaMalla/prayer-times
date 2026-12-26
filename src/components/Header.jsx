@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { keyframes } from "@emotion/react";
-
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 // لمعان العداد: توهج خفيف بيقوى ويضعف
 const glow = keyframes`
   0%, 100% { text-shadow: 0 0 2px rgba(224, 185, 115, 0.3); }
@@ -35,11 +35,14 @@ export default function Header({ cityName, today, hijriDate, nextName, countdown
     >
       {/* اليمين: التاريخ والمدينة */}
       <Box sx={boxStyle}>
-        <Typography variant="body1" sx={{ opacity: 0.75 }}>
-          {/* التاريخ بعدين خط فاصل */}
-          {today.date} | {/* bdi و ltr مشان تضل "12:46 AM" بترتيبها الصح */}
-          <bdi dir="ltr">{today.time}</bdi>
-        </Typography>
+       {/* marginBottom: 2.5 يعني 20px، لأنه كل 1 بـ MUI بيساوي 8px */}
+<Typography variant="body1" sx={{ opacity: 0.6, marginBottom: 2.5 }}>
+  {today.date} <hr/>
+  <bdi dir="rtl">
+    <AccessTimeIcon sx={{ fontSize: 18, verticalAlign: "middle", marginInlineEnd: 0.5 }} />
+    {today.time}
+  </bdi>
+</Typography>
         {/* التاريخ الهجري */}
         <Typography variant="body1" sx={{ color: "#e0b973" }}>
           {hijriDate}
