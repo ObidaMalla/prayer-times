@@ -6,9 +6,9 @@ import Qibla from "./components/Qibla"; // صفحة القبلة
 import PrayerTimesPage from "./pages/PrayerTimesPage"; // صفحة الأوقات
 import QuranPage from "./pages/QuranPage"; // صفحة القرآن
 import "./App.css";
-import FavoritesPage from "./pages/FavoritesPage"; // صفحة المفضلة
+
 function App() {
-  // الصفحة المعروضة: times أو qibla أو quran
+  // الصفحة المعروضة: times أو qibla أو quran أو favorites
   const [page, setPage] = useState("times");
 
   return (
@@ -21,7 +21,8 @@ function App() {
         {page === "times" && <PrayerTimesPage />}
         {page === "qibla" && <Qibla />}
         {page === "quran" && <QuranPage />}
-        {page === "favorites" && <FavoritesPage />}
+        {/* نفس صفحة القرآن، بس المفضلة */}
+        {page === "favorites" && <QuranPage onlyFavorites />}
       </Container>
     </div>
   );

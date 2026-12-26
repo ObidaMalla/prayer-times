@@ -3,7 +3,6 @@ import { Alert, Button, CircularProgress } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useSurah } from "../hooks/useQuran";
-import { useFavorites } from "../hooks/useFavorites"; // ⭐ المفضلة
 import "./SurahReader.css";
 
 // منرمي أول 4 كلمات (البسملة)، والباقي بيضل بتشكيله
@@ -11,7 +10,6 @@ const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
 export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrevious }) {
   const { data, isPending, isError, refetch } = useSurah(number);
-  const { isFavorite, toggleFavorite } = useFavorites(); // ⭐
   const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
   const swiperRef = useRef(null); // مشان الأزرار تتحكم بالـ Swiper
 
@@ -110,33 +108,12 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
               <div className="reader__ayahs">
                 {data.ayahs
                   .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
-                  .map((ayah) => {
-                    // ⭐ نص الآية بدون البسملة
-                    const text = hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text;
-                    const saved = isFavorite(ayah.number); // ⭐ محفوظة؟
-
-                    return (
-                      <span key={ayah.number}>
-                        {text}
-                        <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
-                        {/* ⭐ زر المفضلة */}
-                        <button
-                          className="reader__fav"
-                          aria-label={saved ? "إزالة من المفضلة" : "إضافة للمفضلة"}
-                          onClick={() =>
-                            toggleFavorite({
-                              id: ayah.number, // رقمها بالقرآن كله، ما بيتكرر
-                              text,
-                              surahName: data.name,
-                              numberInSurah: ayah.numberInSurah,
-                            })
-                          }
-                        >
-                          {saved ? "★" : "☆"}
-                        </button>
-                      </span>
-                    );
-                  })}
+                  .map((ayah) => (
+                    <span key={ayah.number}>
+                      {hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text}
+                      <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
+                    </span>
+                  ))}
               </div>
             </div>
           </SwiperSlide>
