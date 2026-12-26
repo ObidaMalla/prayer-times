@@ -1,0 +1,77 @@
+/* النافذة على شكل محراب، وبتدخل بنطة */
+.welcome.MuiPaper-root {
+  border-radius: 180px 180px 24px 24px;
+  border: 2px solid #e0b973;
+  background: linear-gradient(160deg, #3a3128, #1f2a56);
+  color: white;
+  animation: welcome-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.welcome__title.MuiDialogTitle-root {
+  text-align: center;
+  padding-top: 32px;
+}
+.welcome__title strong {
+  display: block;
+  color: #ffd782;
+  font-size: 1.5rem;
+}
+.welcome__mosque {
+  display: block;
+  font-size: 56px;
+  animation: welcome-float 3s ease-in-out infinite;
+}
+.welcome__text {
+  text-align: center;
+  line-height: 2;
+}
+/* الأسطر بتظهر ورا بعض */
+.welcome__text p {
+  animation: welcome-up 0.6s ease both;
+}
+.welcome__text p:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+.welcome__text p:nth-of-type(3) {
+  animation-delay: 0.6s;
+}
+.welcome__text p:nth-of-type(4) {
+  animation-delay: 0.9s;
+}
+.welcome__text p:nth-of-type(5) {
+  animation-delay: 1.2s;
+}
+.welcome__actions.MuiDialogActions-root {
+  justify-content: center;
+  padding-bottom: 24px;
+}
+.welcome__actions button {
+  padding: 10px 44px;
+  border: none;
+  border-radius: 30px;
+  background: #e0b973;
+  color: #29231c;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.welcome__actions button:hover {
+  background: #ffd782;
+  transform: scale(1.08);
+}
+@keyframes welcome-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(60px);
+  }
+}
+@keyframes welcome-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes welcome-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}

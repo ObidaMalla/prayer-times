@@ -1,0 +1,2 @@
+/* توسيط عمودي، وفراغ مشان زر القائمة */
+.app { display: flex; align-items: center; min-height: 100vh; padding: 72px 0; box-sizing: border-box; }

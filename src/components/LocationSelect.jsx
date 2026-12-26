@@ -1,5 +1,6 @@
-import { Autocomplete, Stack, TextField } from "@mui/material";
+import { Autocomplete, TextField } from "@mui/material";
 import { countries } from "../data/locations";
+import "./LocationSelect.css";
 
 // منوحّد الهمزات بالبحث
 const normalize = (text) => text.toLowerCase().replace(/[أإآ]/g, "ا");
@@ -9,38 +10,31 @@ function SearchSelect({ label, value, options, onChange }) {
   return (
     <Autocomplete
       dir="ltr"
-      sx={{
-        width: 230,
-        "& .MuiInputLabel-root": { color: "#e0b973" },
-        "& .MuiInputBase-root": { color: "white", borderRadius: 3 },
-        "& .MuiOutlinedInput-notchedOutline": { borderColor: "#e0b973" },
-        "& .MuiSvgIcon-root": { color: "#e0b973" },
-      }}
+      className="location__select"
       options={options}
-      value={options.find((o) => o.code === value) ?? null}
-      getOptionLabel={(o) => o.name}
+      value={options.find((o) => o.code === value) ?? null} // المربع بده الكائن كامل
+      getOptionLabel={(o) => o.name} // النص الظاهر
       getOptionKey={(o) => o.code}
       isOptionEqualToValue={(o, selected) => o.code === selected.code}
       filterOptions={(list, { inputValue }) =>
         list.filter((o) => normalize(o.name).includes(normalize(inputValue)))
       }
-      onChange={(event, option) => onChange(option?.code ?? "")}
+      onChange={(event, option) => onChange(option?.code ?? "")} // المسح بيرجع نص فاضي
       noOptionsText="ما في نتائج"
-      slotProps={{ paper: { sx: { backgroundColor: "#3a3128", color: "white" } } }}
+      slotProps={{ paper: { className: "location__paper" } }} // القائمة المنسدلة
       renderInput={(params) => <TextField {...params} label={label} />}
     />
   );
 }
 
-export default function LocationSelect({
-  countryCode, governorateCode, governorates, onCountryChange, onGovernorateChange,
-}) {
+export default function LocationSelect({ countryCode, governorateCode, governorates, onCountryChange, onGovernorateChange }) {
   return (
-    <Stack direction={{ xs: "column", sm: "row" }} spacing={2} useFlexGap>
+    <div className="location">
       <SearchSelect label="الدولة" value={countryCode} options={countries} onChange={onCountryChange} />
+      {/* بيظهر بس بعد اختيار الدولة */}
       {countryCode && (
         <SearchSelect label="المحافظة" value={governorateCode} options={governorates} onChange={onGovernorateChange} />
       )}
-    </Stack>
+    </div>
   );
 }

@@ -1,0 +1,20 @@
+.reader { text-align: center; }
+.reader__back { border: none; background: none; color: #ffd782; font: inherit; cursor: pointer; }
+.reader__title, .reader__basmala, .reader__ayahs { font-family: "Amiri Quran", serif; }
+.reader__title { color: #ffd782; font-size: 2.2rem; margin: 8px 0; }
+.reader__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.reader__chips span { padding: 4px 14px; border: 1px solid #e0b973; border-radius: 20px; background: #15110d; color: #ffd782; }
+/* ورقة على شكل محراب */
+.reader__page { padding: 40px; border: 3px double #9a7b3f; border-radius: 90px 90px 12px 12px; background: #f5efdc; color: #1d1a14; box-shadow: inset 0 0 40px rgba(154,123,63,0.35); }
+.reader__basmala { font-size: 28px; margin: 0; }
+.reader__ayahs { font-size: 30px; line-height: 2.6; text-align: justify; text-align-last: center; }
+.reader__number { color: #8a6420; margin-inline: 8px; }
+.reader__nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 24px; color: #ffd782; }
+.reader__nav small { display: block; opacity: 0.6; }
+.reader__nav button { padding: 10px 20px; border: none; border-radius: 30px; background: #e0b973; color: #29231c; font: inherit; font-weight: bold; cursor: pointer; }
+.reader__nav button:active { transform: scale(0.94); }
+.reader__nav button:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 900px) {
+  .reader__page { padding: 32px 16px 16px; }
+  .reader__ayahs { font-size: 24px; }
+}

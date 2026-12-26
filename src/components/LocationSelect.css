@@ -1,0 +1,9 @@
+.location { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.location__select { width: 220px; }
+/* منكتب كلاسين مشان نغلب تنسيق MUI */
+.location__select .MuiInputLabel-root { color: #e0b973; }
+.location__select .MuiInputBase-root { color: white; border-radius: 24px; }
+.location__select .MuiOutlinedInput-notchedOutline,
+.location__select .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline { border-color: #e0b973; }
+.location__select .MuiSvgIcon-root { color: #e0b973; }
+.location__paper.MuiPaper-root { background: #3a3128; color: white; border-radius: 16px; }

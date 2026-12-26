@@ -6,7 +6,8 @@ import { useSelectedLocation } from "../hooks/useSelectedLocation"; // المك�
 import { usePrayerTimes } from "../hooks/usePrayerTimes"; // جلب الأوقات
 import { useCountdown } from "../hooks/useCountdown"; // العداد
 import { prayers } from "../data/prayers"; // قائمة الصلوات
-
+import SkyArc from "../components/SkyArc"; // ⭐ فوق مع الاستيرادات
+import "./PrayerTimesPage.css"; // ⭐
 export default function PrayerTimesPage() {
   // المكان المختار ودوال تغييره
   const {
@@ -68,7 +69,7 @@ export default function PrayerTimesPage() {
           تعذر جلب أوقات الصلاة
         </Alert>
       )}
-
+<SkyArc timings={data?.timings} timezone={data?.meta.timezone} />
       <PrayerGrid timings={data?.timings} currentKey={currentKey} />
     </>
   );

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Alert, Box, Button, ButtonBase, CircularProgress, TextField, Typography } from "@mui/material";
+import { Alert, Button, CircularProgress } from "@mui/material";
 import { useSurahList } from "../hooks/useQuran";
 import SurahReader from "../components/SurahReader";
+import "./QuranPage.css";
 
 // للبحث بس، والاسم المعروض بيضل مشكّل
 const normalize = (text) =>
@@ -39,9 +40,9 @@ export default function QuranPage() {
   // التحميل
   if (isPending) {
     return (
-      <Box sx={{ textAlign: "center" }}>
+      <div className="quran">
         <CircularProgress />
-      </Box>
+      </div>
     );
   }
 
@@ -58,50 +59,23 @@ export default function QuranPage() {
   const filtered = surahs.filter((s) => normalize(s.name).includes(normalize(search)));
 
   return (
-    <Box sx={{ textAlign: "center" }}>
-      <Typography variant="h4" sx={{ fontWeight: "bold", marginBottom: 2 }}>
-        القرآن الكريم
-      </Typography>
+    <div className="quran">
+      <h2>القرآن الكريم</h2>
 
       {/* مربع البحث */}
-      <TextField
-        placeholder="ابحث عن سورة..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        sx={{
-          width: "100%",
-          maxWidth: 400,
-          marginBottom: 3,
-          "& .MuiInputBase-root": { color: "white", backgroundColor: "rgba(0,0,0,0.4)", borderRadius: 10 },
-        }}
-      />
+      <input className="quran__search" placeholder="ابحث عن سورة..." value={search} onChange={(e) => setSearch(e.target.value)} />
 
       {/* شبكة السور */}
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 }}>
+      <div className="quran__grid">
         {filtered.map((surah) => (
-          <ButtonBase
-            key={surah.number}
-            onClick={() => openSurah(surah.number)} // من الفهرس منبلش من الأول
-            sx={{
-              display: "block",
-              padding: 2,
-              borderRadius: 4,
-              border: "1px solid rgba(224,185,115,0.4)",
-              backgroundColor: "rgba(0,0,0,0.35)",
-              transition: "0.3s",
-              "&:hover": { borderColor: "#ffd782", transform: "translateY(-5px)" },
-            }}
-          >
-            <Typography sx={{ color: "#e0b973" }}>{surah.number}</Typography>
-            <Typography variant="h6" sx={{ fontFamily: "'Amiri Quran', serif" }}>
-              {surah.name}
-            </Typography>
-            <Typography variant="body2" sx={{ opacity: 0.7 }}>
-              {surah.revelationType === "Meccan" ? "مكية" : "مدنية"} • عدد الآيات: {surah.numberOfAyahs}
-            </Typography>
-          </ButtonBase>
+          <button key={surah.number} className="quran__card" onClick={() => openSurah(surah.number)}>
+            {/* رقم السورة جوا نجمة */}
+            <span className="quran__star">{surah.number}</span>
+            <strong>{surah.name}</strong>
+            <small>{surah.revelationType === "Meccan" ? "مكية" : "مدنية"} • عدد الآيات: {surah.numberOfAyahs}</small>
+          </button>
         ))}
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 }

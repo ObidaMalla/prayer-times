@@ -1,0 +1,5 @@
+/* شاشة كبيرة: 6 أعمدة */
+.prayer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 32px; }
+/* تابلت: 3، وموبايل: عمود */
+@media (max-width: 900px) { .prayer-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .prayer-grid { grid-template-columns: 1fr; } }

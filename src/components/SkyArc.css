@@ -1,0 +1,25 @@
+.sky { max-width: 600px; margin: 24px auto 0; }
+.sky__svg { width: 100%; overflow: visible; }
+
+/* قوس النهار وقوس الليل */
+.sky__day, .sky__night { fill: none; stroke-width: 6; }
+.sky__day { stroke: #ffd782; }
+.sky__night { stroke: #1b2447; }
+
+/* النقاط والكتابة */
+.sky__dot { fill: white; stroke: #29231c; stroke-width: 2; }
+.sky__label { fill: white; font-size: 19px; font-weight: bold; }
+.sky__time { fill: #ffe3a8; font-size: 17px; }
+.sky__clock { fill: #ffd782; font-size: 36px; font-weight: bold; }
+
+/* توهج الشمس أو القمر */
+.sky__body { font-size: 42px; animation: sky-glow 3s ease-in-out infinite; }
+@keyframes sky-glow {
+  50% { filter: drop-shadow(0 0 14px #ffd782); }
+}
+
+/* بالموبايل منكبّر الكتابة */
+@media (max-width: 600px) {
+  .sky__label { font-size: 24px; }
+  .sky__time { font-size: 21px; }
+}

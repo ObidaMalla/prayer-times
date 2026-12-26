@@ -1,0 +1,6 @@
+/* الصفحة بتدخل بنعومة */
+.MuiContainer-root { animation: page-in 0.7s ease; }
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

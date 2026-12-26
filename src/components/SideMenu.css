@@ -1,0 +1,53 @@
+.menu-button {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #e0b973;
+  background: #15110d;
+  color: #ffd782;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.menu-button:hover {
+  transform: rotate(90deg);
+}
+.menu.MuiPaper-root {
+  width: 20%;
+  min-width: 240px;
+  padding: 24px 12px;
+  background: #29231c;
+  color: white;
+}
+.menu__item {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: none;
+  color: white;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.menu__item:hover {
+  border-color: #e0b973;
+  padding-right: 24px;
+}
+.menu__item--active {
+  background: #e0b973;
+  color: #29231c;
+  font-weight: bold;
+}
+@media (max-width: 900px) {
+  .menu.MuiPaper-root {
+    width: 70%;
+  }
+}

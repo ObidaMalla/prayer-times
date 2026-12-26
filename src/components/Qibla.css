@@ -1,0 +1,59 @@
+.qibla {
+  --accent: #e0b973;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  border-radius: 210px 210px 24px 24px;
+  border: 2px solid var(--accent);
+  background: rgba(0, 0, 0, 0.45);
+}
+.qibla--aligned {
+  --accent: #4ade80;
+  box-shadow: 0 0 30px #4ade80;
+} /* أخضر لما تكون مظبوطة */
+.qibla svg {
+  width: 100%;
+}
+.qibla__face {
+  fill: #15110d;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.qibla__dial {
+  transform-origin: 150px 150px;
+  transition: transform 0.2s linear;
+}
+.qibla__tick {
+  stroke: #e0b973;
+}
+.qibla__letter {
+  fill: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+.qibla__accent {
+  fill: var(--accent);
+}
+.qibla__kaaba {
+  fill: #000;
+  stroke: var(--accent);
+}
+.qibla__gold {
+  fill: #e0b973;
+}
+.qibla__degree {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+.qibla__button {
+  padding: 10px 36px;
+  border: none;
+  border-radius: 30px;
+  background: #e0b973;
+  color: #29231c;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
