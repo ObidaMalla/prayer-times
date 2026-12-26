@@ -5,7 +5,7 @@ import "swiper/css";
 import { useSurah } from "../hooks/useQuran";
 import { useLocalStorage } from "../hooks/useLocalStorage"; // لحفظ شكل القراءة
 import "./SurahReader.css";
-
+import SurahBanner from "./SurahBanner"; // لوحة اسم السورة
 // منرمي أول 4 كلمات (البسملة)، والباقي بيضل بتشكيله
 const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
@@ -16,7 +16,13 @@ const modes = [
   { key: "colors", label: "ملوّن" },
 ];
 
-export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrevious }) {
+export default function SurahReader({
+  number,
+  startAtEnd,
+  onBack,
+  onNext,
+  onPrevious,
+}) {
   const { data, isPending, isError, refetch } = useSurah(number);
   const [mode, setMode] = useLocalStorage("readMode", "normal"); // الشكل المختار
   const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
@@ -24,7 +30,8 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
 
   // لما يتغير الشكل منعيد حساب طول الصفحة
   useEffect(() => {
-    if (swiperRef.current && !swiperRef.current.destroyed) swiperRef.current.updateAutoHeight();
+    if (swiperRef.current && !swiperRef.current.destroyed)
+      swiperRef.current.updateAutoHeight();
   }, [mode]);
 
   // أرقام صفحات السورة بدون تكرار
@@ -33,7 +40,13 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
 
   // أجزاء الصفحة المعروضة (ممكن صفحة فيها جزئين)
   const juz = data
-    ? [...new Set(data.ayahs.filter((a) => a.page === pages[pageIndex]).map((a) => a.juz))]
+    ? [
+        ...new Set(
+          data.ayahs
+            .filter((a) => a.page === pages[pageIndex])
+            .map((a) => a.juz),
+        ),
+      ]
     : [];
 
   const hasBasmala = number !== 1 && number !== 9; // الفاتحة والتوبة لا
@@ -76,7 +89,14 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
   // الخطأ
   if (isError) {
     return (
-      <Alert severity="error" action={<Button color="inherit" onClick={() => refetch()}>إعادة المحاولة</Button>}>
+      <Alert
+        severity="error"
+        action={
+          <Button color="inherit" onClick={() => refetch()}>
+            إعادة المحاولة
+          </Button>
+        }
+      >
         تعذر جلب السورة
       </Alert>
     );
@@ -85,9 +105,16 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
   return (
     // الكلاس التاني بيحدد الشكل: reader--normal أو stripes أو colors
     <div className={`reader reader--${mode}`}>
-      <button className="reader__back" onClick={onBack}>→ رجوع للفهرس</button>
-      <h2 className="reader__title">{data.name}</h2>
+      <button className="reader__back" onClick={onBack}>
+        → رجوع للفهرس
+      </button>
+      {/* اللوحة فيها الاسم والرقم وعدد الآيات ومكية أو مدنية */}
+      <SurahBanner surah={data} />
 
+      {/* ضلت شارة الجزء بس، لأن الباقي صار باللوحة */}
+      <div className="reader__chips">
+        <span>📖 الجزء {juz.join(" و ")}</span>
+      </div>
       {/* معلومات السورة */}
       <div className="reader__chips">
         <span>سورة رقم {data.number}</span>
@@ -99,7 +126,11 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
       {/* المربعات التلاتة */}
       <div className="reader__modes">
         {modes.map((m) => (
-          <button key={m.key} className={mode === m.key ? "active" : ""} onClick={() => setMode(m.key)}>
+          <button
+            key={m.key}
+            className={mode === m.key ? "active" : ""}
+            onClick={() => setMode(m.key)}
+          >
             {m.label}
           </button>
         ))}
@@ -127,7 +158,11 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
           <SwiperSlide key={page}>
             {/* ورقة المصحف */}
             <div className="reader__page">
-              {hasBasmala && i === 0 && <p className="reader__basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>}
+              {hasBasmala && i === 0 && (
+                <p className="reader__basmala">
+                  بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                </p>
+              )}
 
               <div className="reader__ayahs">
                 {data.ayahs
@@ -138,8 +173,12 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
                       key={ayah.number}
                       className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""}`}
                     >
-                      {hasBasmala && ayah.numberInSurah === 1 ? removeBasmala(ayah.text) : ayah.text}
-                      <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
+                      {hasBasmala && ayah.numberInSurah === 1
+                        ? removeBasmala(ayah.text)
+                        : ayah.text}
+                      <span className="reader__number">
+                        ﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾
+                      </span>
                     </span>
                   ))}
               </div>
@@ -156,7 +195,9 @@ export default function SurahReader({ number, startAtEnd, onBack, onNext, onPrev
 
         <div>
           صفحة {pages[pageIndex]}
-          <small>{pageIndex + 1} من {pages.length}</small>
+          <small>
+            {pageIndex + 1} من {pages.length}
+          </small>
         </div>
 
         <button onClick={goNext} disabled={isLastPage && isLastSurah}>

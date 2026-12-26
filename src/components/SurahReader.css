@@ -43,3 +43,7 @@
   .reader__page { padding: 32px 16px 16px; }
   .reader__ayahs { font-size: 24px; }
 }
+
+/* حجم اللوحة بصفحة السورة */
+.reader > .banner { font-size: 28px; max-width: 700px; margin-inline: auto; }
+@media (max-width: 600px) { .reader > .banner { font-size: 22px; } }

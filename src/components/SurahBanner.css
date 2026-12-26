@@ -1,0 +1,45 @@
+/* اللوحة: كحلي مع إطار ذهبي مزدوج */
+.banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 28px 0 16px; padding: 10px 16px;
+  border: 2px solid #e0b973; border-radius: 60px;
+  outline: 2px solid #9a7b3f; outline-offset: 4px;
+  background: radial-gradient(circle at center, #2b3a72, #0f1633);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  color: #ffe3a8; text-align: center; text-align-last: center; line-height: 1.6;
+}
+
+.banner__center { flex: 1; }
+.banner h3 { margin: 0; font-family: "Amiri Quran", serif; font-size: 1.4em; font-weight: normal; text-shadow: 0 0 12px rgba(255,215,130,0.7); }
+.banner small { font-size: 0.5em; opacity: 0.85; }
+
+/* النجمة الثمانية: مربعين فوق بعض، واحد ملفوف 45 درجة */
+.banner__star { position: relative; display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; }
+.banner__star::before, .banner__star::after {
+  content: ""; position: absolute; inset: 8px;
+  background: linear-gradient(135deg, #ffe3a8, #b8860b);
+  animation: banner-spin 14s linear infinite;
+}
+.banner__star::after { animation-name: banner-spin-45; }
+/* الرقم فوق النجمة وما بيلف معها */
+.banner__star b { position: relative; z-index: 1; color: #0f1633; font-size: 0.55em; }
+
+/* اللمعة يلي بتمرق */
+.banner::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 25%; left: -40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.25), transparent);
+  animation: banner-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes banner-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes banner-spin-45 { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
+@keyframes banner-shine { 60%, 100% { left: 120%; } }
+
+/* موبايل: نجوم أصغر */
+@media (max-width: 600px) {
+  .banner { padding: 8px; }
+  .banner__star { width: 42px; height: 42px; }
+  .banner__star::before, .banner__star::after { inset: 6px; }
+}

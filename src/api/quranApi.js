@@ -11,3 +11,4 @@ async function getData(path) {
 
 export const getSurahList = () => getData("/surah"); // الفهرس
 export const getSurah = (number) => getData(`/surah/${number}`); // سورة وحدة
+export const getJuz = (number) => getData(`/juz/${number}/quran-uthmani`); // جزء وحد
