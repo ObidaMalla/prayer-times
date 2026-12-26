@@ -30,3 +30,7 @@ body[data-period="Dhuhr"]   { --sky-top: #1d6fa5; --sky-bottom: #3f7f96; } /* ن
 body[data-period="Asr"]     { --sky-top: #5b6c7d; --sky-bottom: #8a5a2b; } /* عصر */
 body[data-period="Maghrib"] { --sky-top: #4a2a5e; --sky-bottom: #b4532a; } /* برتقالي */
 body[data-period="Isha"]    { --sky-top: #05070f; --sky-bottom: #1b2447; } /* ليل */
+
+html, body {
+  overscroll-behavior-x: none;
+}
