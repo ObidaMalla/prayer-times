@@ -162,9 +162,16 @@ export default function SurahReader({
         onAyahChange={setPlayingAyah}
       />{" "}
       {/* زر الحفظ */}
-      <button className="mark-open" onClick={() => setSaving(true)}>
-        احفظ مكاني
-      </button>
+    {/* الزرين جنب بعض فوق */}
+<div className="reader__actions" dir="rtl">
+  <button className="reader__back" onClick={onBack}>
+    <span className="reader__back-arrow">→</span>
+    الرجوع للفهرس
+  </button>
+  <button className="mark-open" onClick={() => setSaving(true)}>
+    احفظ مكاني
+  </button>
+</div>
       {saving && (
         <BookmarkDialog
           surah={data}

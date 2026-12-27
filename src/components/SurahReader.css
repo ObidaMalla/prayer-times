@@ -63,7 +63,24 @@
   background: #15110d;
   color: #ffd782;
 }
+.reader__actions {
+  position: fixed;
+  top: 12px;
+  right: 70px; /* مسافة لزر القائمة */
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
+/* منلغي التموضع القديم للزرين */
+.reader__actions .reader__back,
+.reader__actions .mark-open {
+  position: static;
+  margin: 0;
+  transform: none;
+  white-space: nowrap;
+}
 /* مربعات اختيار الشكل */
 .reader__modes {
   display: flex;
