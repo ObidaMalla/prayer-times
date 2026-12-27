@@ -6,6 +6,7 @@ import Qibla from "./components/Qibla"; // صفحة القبلة
 import PrayerTimesPage from "./pages/PrayerTimesPage"; // صفحة الأوقات
 import QuranPage from "./pages/QuranPage"; // صفحة القرآن
 import JuzPage from "./pages/JuzPage"; // صفحة الأجزاء
+import BookmarksPage from "./pages/BookmarksPage"; // صفحة المحفوظات
 import "./App.css";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
         {page === "quran" && <QuranPage />}
         {page === "juz" && <JuzPage />}
         {page === "favorites" && <QuranPage onlyFavorites />}
+        {page === "bookmarks" && <BookmarksPage />}
       </Container>
     </div>
   );

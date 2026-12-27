@@ -4,8 +4,12 @@ import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useSurah } from "../hooks/useQuran";
 import { useLocalStorage } from "../hooks/useLocalStorage"; // لحفظ شكل القراءة
-import "./SurahReader.css";
+import { useBookmarks } from "../hooks/useBookmarks"; // المحفوظات
 import SurahBanner from "./SurahBanner"; // لوحة اسم السورة
+import BookmarkDialog from "./BookmarkDialog"; // نافذة الحفظ
+import "./SurahReader.css";
+import SurahPlayer from "./SurahPlayer"; // مشغّل السورة
+
 // منرمي أول 4 كلمات (البسملة)، والباقي بيضل بتشكيله
 const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
@@ -16,17 +20,27 @@ const modes = [
   { key: "colors", label: "ملوّن" },
 ];
 
+// startAyah: الآية المحفوظة يلي بدنا نفتح على صفحتها
 export default function SurahReader({
   number,
   startAtEnd,
+  startAyah,
   onBack,
   onNext,
   onPrevious,
 }) {
   const { data, isPending, isError, refetch } = useSurah(number);
   const [mode, setMode] = useLocalStorage("readMode", "normal"); // الشكل المختار
-  const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
+  const [index, setIndex] = useState(null); // null يعني لسا ما قلّبنا
+  const [saving, setSaving] = useState(false); // النافذة مفتوحة؟
+  const { bookmarks, saveBookmark } = useBookmarks();
   const swiperRef = useRef(null); // مشان الأزرار تتحكم بالـ Swiper
+  //
+
+ 
+ 
+
+  //
 
   // لما يتغير الشكل منعيد حساب طول الصفحة
   useEffect(() => {
@@ -36,7 +50,12 @@ export default function SurahReader({
 
   // أرقام صفحات السورة بدون تكرار
   const pages = data ? [...new Set(data.ayahs.map((a) => a.page))] : [];
-  const pageIndex = index === -1 ? pages.length - 1 : index;
+  // من أي صفحة منبلش: الأخيرة، أو صفحة الآية المحفوظة، أو الأولى
+  let firstIndex = 0;
+  if (startAtEnd) firstIndex = pages.length - 1;
+  else if (startAyah && data)
+    firstIndex = pages.indexOf(data.ayahs[startAyah - 1].page);
+  const pageIndex = index ?? firstIndex;
 
   // أجزاء الصفحة المعروضة (ممكن صفحة فيها جزئين)
   const juz = data
@@ -49,6 +68,7 @@ export default function SurahReader({
       ]
     : [];
 
+  const mark = bookmarks.find((b) => b.surah === number); // علامة هالسورة
   const hasBasmala = number !== 1 && number !== 9; // الفاتحة والتوبة لا
   const isFirstPage = pageIndex === 0;
   const isLastPage = pageIndex === pages.length - 1;
@@ -102,24 +122,28 @@ export default function SurahReader({
     );
   }
 
+  // منحفظ معلومات كافية لعرضها بصفحة المحفوظات
+  const save = (ayah) =>
+    saveBookmark({
+      surah: number,
+      name: data.name,
+      ayah,
+      total: data.numberOfAyahs,
+      page: data.ayahs[ayah - 1].page,
+    });
+
   return (
     // الكلاس التاني بيحدد الشكل: reader--normal أو stripes أو colors
     <div className={`reader reader--${mode}`}>
       <button className="reader__back" onClick={onBack}>
-        → رجوع للفهرس
+        → رجوع
       </button>
+
       {/* اللوحة فيها الاسم والرقم وعدد الآيات ومكية أو مدنية */}
       <SurahBanner surah={data} />
 
-      {/* ضلت شارة الجزء بس، لأن الباقي صار باللوحة */}
+      {/* شارة الجزء */}
       <div className="reader__chips">
-        <span>📖 الجزء {juz.join(" و ")}</span>
-      </div>
-      {/* معلومات السورة */}
-      <div className="reader__chips">
-        <span>سورة رقم {data.number}</span>
-        <span>عدد الآيات: {data.numberOfAyahs}</span>
-        <span>{data.revelationType === "Meccan" ? "🕋 مكية" : "🕌 مدنية"}</span>
         <span>📖 الجزء {juz.join(" و ")}</span>
       </div>
 
@@ -135,17 +159,41 @@ export default function SurahReader({
           </button>
         ))}
       </div>
+      <SurahPlayer number={number} />
+      {/* زر الحفظ */}
+      <button className="mark-open" onClick={() => setSaving(true)}>
+        احفظ مكاني
+      </button>
+
+      {saving && (
+        <BookmarkDialog
+          surah={data}
+          // المقترح: أول آية بالصفحة المعروضة
+          initial={
+            data.ayahs.find((a) => a.page === pages[pageIndex]).numberInSurah
+          }
+          onSave={save}
+          onClose={() => setSaving(false)}
+        />
+      )}
 
       <Swiper
         dir="rtl"
         autoHeight // الطول حسب الصفحة المعروضة
-        initialSlide={startAtEnd ? pages.length - 1 : 0}
+        initialSlide={firstIndex}
         spaceBetween={6}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
           // لما يحمل الخط منعيد حساب الطول
           document.fonts.ready.then(() => {
-            if (!swiper.destroyed) swiper.updateAutoHeight();
+            if (swiper.destroyed) return;
+            swiper.updateAutoHeight();
+            // إذا فتحنا من المحفوظات منروح لعند الآية
+            if (startAyah) {
+              swiper.el
+                .querySelector(".reader__ayah--mark")
+                ?.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
           });
         }}
         onSlideChange={(swiper) => {
@@ -169,10 +217,11 @@ export default function SurahReader({
                   .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
                   .map((ayah) => (
                     // tone من 0 لـ 4: باقي القسمة على 5، فالألوان بتتكرر
-                    <span
+                                       <span
                       key={ayah.number}
-                      className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""}`}
-                    >
+                      className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""} ${mark?.ayah === ayah.numberInSurah ? "reader__ayah--mark" : ""}`}
+                     
+                      >
                       {hasBasmala && ayah.numberInSurah === 1
                         ? removeBasmala(ayah.text)
                         : ayah.text}

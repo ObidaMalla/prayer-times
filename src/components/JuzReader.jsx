@@ -1,25 +1,32 @@
 import { Fragment, useState, useRef, useEffect } from "react";
 import { Alert, Button, CircularProgress } from "@mui/material";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useJuz } from "../hooks/useQuran";
-import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useLocalStorage } from "../hooks/useLocalStorage"; // لحفظ شكل القراءة
+import { useBookmarks } from "../hooks/useBookmarks"; // المحفوظات
+import SurahBanner from "./SurahBanner"; // لوحة اسم السورة
+import BookmarkDialog from "./BookmarkDialog"; // نافذة الحفظ
 import "./SurahReader.css"; // نفس تنسيق قراءة السورة
 import "./JuzReader.css";
-import SurahBanner from "./SurahBanner";
+ 
 // منرمي أول 4 كلمات (البسملة)
 const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 
+// أشكال القراءة التلاتة
 const modes = [
   { key: "normal", label: "عادي" },
   { key: "stripes", label: "أبيض ورمادي" },
   { key: "colors", label: "ملوّن" },
 ];
 
-export default function JuzReader({ number, startAtEnd, onBack, onNext, onPrevious }) {
+// startSurah و startAyah: الآية المحفوظة يلي بدنا نفتح على صفحتها
+export default function JuzReader({ number, startAtEnd, startSurah, startAyah, onBack, onNext, onPrevious }) {
   const { data, isPending, isError, refetch } = useJuz(number);
   const [mode, setMode] = useLocalStorage("readMode", "normal");
-  const [index, setIndex] = useState(startAtEnd ? -1 : 0); // -1 يعني آخر صفحة
+  const [index, setIndex] = useState(null); // null يعني لسا ما قلّبنا
+  const [saving, setSaving] = useState(null); // السورة يلي عم نحفظها، أو null
+  const { bookmarks, saveBookmark } = useBookmarks();
   const swiperRef = useRef(null);
 
   // لما يتغير الشكل منعيد حساب الطول
@@ -40,9 +47,42 @@ export default function JuzReader({ number, startAtEnd, onBack, onNext, onPrevio
   }
 
   const pages = [...new Set(data.ayahs.map((a) => a.page))]; // صفحات الجزء
-  const pageIndex = index === -1 ? pages.length - 1 : index;
+
+  // من أي صفحة منبلش: الأخيرة، أو صفحة الآية المحفوظة، أو الأولى
+  let firstIndex = 0;
+  if (startAtEnd) firstIndex = pages.length - 1;
+  else if (startAyah) {
+    const target = data.ayahs.find((a) => a.surah.number === startSurah && a.numberInSurah === startAyah);
+    if (target) firstIndex = pages.indexOf(target.page);
+  }
+
+  const pageIndex = index ?? firstIndex;
   const isFirstPage = pageIndex === 0;
   const isLastPage = pageIndex === pages.length - 1;
+
+  // آيات الصفحة المعروضة
+  const pageAyahs = data.ayahs.filter((a) => a.page === pages[pageIndex]);
+  // السور الموجودة بهالصفحة، كل وحدة مرة (Map بيشيل المكرر)
+  const pageSurahs = [...new Map(pageAyahs.map((a) => [a.surah.number, a.surah])).values()];
+
+  // هل الآية محفوظة؟
+  const isMarked = (ayah) =>
+    bookmarks.some((b) => b.surah === ayah.surah.number && b.ayah === ayah.numberInSurah);
+
+  // منفتح النافذة لسورة معينة، ومعها آياتها الموجودة بهالجزء بس
+  const openDialog = (surah) =>
+    setSaving({ ...surah, ayahs: data.ayahs.filter((a) => a.surah.number === surah.number) });
+
+  // منحفظ، ومعها رقم الجزء مشان نرجع إله
+  const save = (ayahNumber) =>
+    saveBookmark({
+      juz: number,
+      surah: saving.number,
+      name: saving.name,
+      ayah: ayahNumber,
+      total: saving.numberOfAyahs,
+      page: saving.ayahs.find((a) => a.numberInSurah === ayahNumber).page,
+    });
 
   const goNext = () => {
     if (!isLastPage) swiperRef.current.slideNext();
@@ -66,9 +106,10 @@ export default function JuzReader({ number, startAtEnd, onBack, onNext, onPrevio
 
   return (
     <div className={`reader reader--${mode}`}>
-      <button className="reader__back" onClick={onBack}>→ رجوع للأجزاء</button>
+      <button className="reader__back" onClick={onBack}>→ رجوع</button>
       <h2 className="reader__title">الجزء {number}</h2>
-
+ 
+      {/* أزرار الأشكال (موجودة، لا تلمسها) */}
       <div className="reader__modes">
         {modes.map((m) => (
           <button key={m.key} className={mode === m.key ? "active" : ""} onClick={() => setMode(m.key)}>
@@ -76,16 +117,42 @@ export default function JuzReader({ number, startAtEnd, onBack, onNext, onPrevio
           </button>
         ))}
       </div>
+       {/* 👇 المقطع الجديد هون */}
+      {/* صندوق ثابت فيه زر حفظ لكل سورة بالصفحة */}
+      <div className="mark-bar">
+        {pageSurahs.map((surah) => (
+          <button key={surah.number} className="mark-open" onClick={() => openDialog(surah)}>
+            {pageSurahs.length === 1 ? "احفظ مكاني" : `احفظ في ${surah.name}`}
+          </button>
+        ))}
+      </div>
+
+        {saving && (
+        <BookmarkDialog
+          surah={saving}
+          // المقترح: أول آية من هالسورة بالصفحة المعروضة
+          initial={pageAyahs.find((a) => a.surah.number === saving.number).numberInSurah}
+          onSave={save}
+          onClose={() => setSaving(null)}
+        />
+      )}
 
       <Swiper
         dir="rtl"
         autoHeight
-        initialSlide={startAtEnd ? pages.length - 1 : 0}
+        initialSlide={firstIndex}
         spaceBetween={6}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
           document.fonts.ready.then(() => {
-            if (!swiper.destroyed) swiper.updateAutoHeight();
+            if (swiper.destroyed) return;
+            swiper.updateAutoHeight();
+            // إذا فتحنا من المحفوظات منروح لعند الآية
+            if (startAyah) {
+              swiper.slides[firstIndex]
+                ?.querySelector(".reader__ayah--mark")
+                ?.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
           });
         }}
         onSlideChange={(swiper) => {
@@ -107,10 +174,11 @@ export default function JuzReader({ number, startAtEnd, onBack, onNext, onPrevio
 
                     return (
                       <Fragment key={ayah.number}>
-                        {/* عنوان السورة لما تبلش */}
-{isStart && <SurahBanner surah={ayah.surah} />}                        {hasBasmala && <p className="reader__basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>}
+                        {/* لوحة السورة لما تبلش */}
+                        {isStart && <SurahBanner surah={ayah.surah} />}
+                        {hasBasmala && <p className="reader__basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>}
 
-                        <span className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""}`}>
+                        <span className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""} ${isMarked(ayah) ? "reader__ayah--mark" : ""}`}>
                           {hasBasmala ? removeBasmala(ayah.text) : ayah.text}
                           <span className="reader__number">﴿{ayah.numberInSurah.toLocaleString("ar-EG")}﴾</span>
                         </span>

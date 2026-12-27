@@ -1,0 +1,4 @@
+/* شريط المشغّل: الزر، وبعده الشريط، وبعده الوقت */
+.player { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 700px; margin: 0 auto 16px; padding: 10px 16px; border: 1px solid #e0b973; border-radius: 30px; background: rgba(0,0,0,0.4); color: #ffd782; }
+.player input { flex: 1; min-width: 140px; accent-color: #e0b973; }
+.player__button { padding: 8px 20px; border: none; border-radius: 30px; background: #e0b973; color: #29231c; font: inherit; font-weight: bold; cursor: pointer; }

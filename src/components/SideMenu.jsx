@@ -1,3 +1,5 @@
+ 
+
 import { useState } from "react";
 import { Drawer } from "@mui/material";
 import "./SideMenu.css";
@@ -9,6 +11,7 @@ const pages = [
   { key: "quran", label: "📖 القرآن الكريم" },
   { key: "juz", label: "📚 أجزاء القرآن" },
   { key: "favorites", label: "⭐ آياتي المفضلة" },
+  { key: "bookmarks", label: "🔖 المحفوظات" },
 ];
 
 export default function SideMenu({ page, onSelect }) {
