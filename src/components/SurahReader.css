@@ -1,49 +1,209 @@
-.reader { text-align: center; }
-.reader__back { border: none; background: none; color: #ffd782; font: inherit; cursor: pointer; }
-.reader__title, .reader__basmala, .reader__ayahs { font-family: "Amiri Quran", serif; }
-.reader__title { color: #ffd782; font-size: 2.2rem; margin: 8px 0; }
-.reader__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
-.reader__chips span { padding: 4px 14px; border: 1px solid #e0b973; border-radius: 20px; background: #15110d; color: #ffd782; }
+.reader {
+  text-align: center;
+}
+/* زر الرجوع: ثابت فوق، عاليمين جنب ☰ */
+.reader__back {
+  position: fixed;
+  top: 12px;
+  right: 72px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 20px;
+  border: 1px solid #e0b973;
+  border-radius: 30px;
+  background: #15110d;
+  color: #ffd782;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+/* دائرة ذهبية فيها السهم */
+.reader__back-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0b973;
+  color: #29231c;
+  transition: transform 0.3s;
+}
+/* مع الماوس: الزر بيتوهج والسهم بيتحرك لليمين */
+.reader__back:hover {
+  box-shadow: 0 0 14px rgba(255, 215, 130, 0.6);
+}
+.reader__back:hover .reader__back-arrow {
+  transform: translateX(4px) scale(1.08);
+}
+.reader__title,
+.reader__basmala,
+.reader__ayahs {
+  font-family: "Amiri Quran", serif;
+}
+.reader__title {
+  color: #ffd782;
+  font-size: 2.2rem;
+  margin: 8px 0;
+}
+.reader__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.reader__chips span {
+  padding: 4px 14px;
+  border: 1px solid #e0b973;
+  border-radius: 20px;
+  background: #15110d;
+  color: #ffd782;
+}
 
 /* مربعات اختيار الشكل */
-.reader__modes { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
-.reader__modes button { padding: 8px 20px; border: 1px solid #e0b973; border-radius: 10px; background: rgba(0,0,0,0.4); color: white; font: inherit; cursor: pointer; }
-.reader__modes button.active { background: #e0b973; color: #29231c; font-weight: bold; }
+.reader__modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.reader__modes button {
+  padding: 8px 20px;
+  border: 1px solid #e0b973;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.reader__modes button.active {
+  background: #e0b973;
+  color: #29231c;
+  font-weight: bold;
+}
 
 /* ورقة على شكل محراب */
-.reader__page { padding: 40px; border: 3px double #9a7b3f; border-radius: 90px 90px 12px 12px; background: #f5efdc; color: #1d1a14; box-shadow: inset 0 0 40px rgba(154,123,63,0.35); }
-.reader__basmala { font-size: 28px; margin: 0; }
-.reader__ayahs { font-size: 30px; line-height: 2.6; text-align: justify; text-align-last: center; }
-.reader__number { color: #8a6420; margin-inline: 8px; }
-
-/* التلوين بيضل مرتب لما الآية تنزل على سطرين */
-.reader__ayah { padding: 6px 0; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background 0.4s; }
+.reader__page {
+  padding: 40px;
+  border: 3px double #9a7b3f;
+  border-radius: 90px 90px 12px 12px;
+  background: #f5efdc;
+  color: #1d1a14;
+  box-shadow: inset 0 0 40px rgba(154, 123, 63, 0.35);
+}
+.reader__basmala {
+  font-size: 28px;
+  margin: 0;
+}
+.reader__ayahs {
+  font-size: 30px;
+  line-height: 2.6;
+  text-align: justify;
+  text-align-last: center;
+}
+.reader__number {
+  color: #8a6420;
+  margin-inline: 8px;
+}
+/* كل آية: منلوّن وسط السطر بس، مشان الألوان ما تركب فوق بعض */
+.reader .reader__ayah {
+  /* من 10% لـ 92%: كل ما صغّرت الأول وكبّرت التاني بيزيد الارتفاع */
+  background: linear-gradient(
+    transparent 10%,
+    var(--c, transparent) 10%,
+    var(--c, transparent) 92%,
+    transparent 92%
+  );
+  border-radius: 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 
 /* أبيض ورمادي: الورقة بيضا، والآيات الزوجية رمادي */
-.reader--stripes .reader__page { background: white; }
-.reader--stripes .reader__ayah.even { background: #d9d9d9; }
+.reader--stripes .reader__page {
+  background: white;
+}
+.reader--stripes .reader__ayah.even {
+  --c: #d9d9d9;
+}
 
 /* ملوّن: خمس ألوان فاتحة */
-.reader--colors .reader__page { background: white; }
-.reader--colors .tone-0 { background: #ffe3e3; } /* زهري */
-.reader--colors .tone-1 { background: #fff3bf; } /* أصفر */
-.reader--colors .tone-2 { background: #d3f9d8; } /* أخضر */
-.reader--colors .tone-3 { background: #d0ebff; } /* أزرق */
-.reader--colors .tone-4 { background: #e5dbff; } /* بنفسجي */
+.reader--colors .reader__page {
+  background: white;
+}
+.reader--colors .tone-0 {
+  --c: #ffe3e3;
+} /* زهري */
+.reader--colors .tone-1 {
+  --c: #fff3bf;
+} /* أصفر */
+.reader--colors .tone-2 {
+  --c: #d3f9d8;
+} /* أخضر */
+.reader--colors .tone-3 {
+  --c: #d0ebff;
+} /* أزرق */
+.reader--colors .tone-4 {
+  --c: #e5dbff;
+} /* بنفسجي */
 
+/* الآية المحفوظة: أصفر غامق */
+.reader .reader__ayah.reader__ayah--mark {
+  --c: #ffe08a;
+}
 /* التنقل */
-.reader__nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 24px; color: #ffd782; }
-.reader__nav small { display: block; opacity: 0.6; }
-.reader__nav button { padding: 10px 20px; border: none; border-radius: 30px; background: #e0b973; color: #29231c; font: inherit; font-weight: bold; cursor: pointer; }
-.reader__nav button:active { transform: scale(0.94); }
-.reader__nav button:disabled { opacity: 0.4; cursor: default; }
+.reader__nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #ffd782;
+}
+.reader__nav small {
+  display: block;
+  opacity: 0.6;
+}
+.reader__nav button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #e0b973;
+  color: #29231c;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.reader__nav button:active {
+  transform: scale(0.94);
+}
+.reader__nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 
 /* موبايل وتابلت */
 @media (max-width: 900px) {
-  .reader__page { padding: 32px 16px 16px; }
-  .reader__ayahs { font-size: 24px; }
+  .reader__page {
+    padding: 32px 16px 16px;
+  }
+  .reader__ayahs {
+    font-size: 24px;
+  }
 }
 
 /* حجم اللوحة بصفحة السورة */
-.reader > .banner { font-size: 28px; max-width: 700px; margin-inline: auto; }
-@media (max-width: 600px) { .reader > .banner { font-size: 22px; } }
+.reader > .banner {
+  font-size: 28px;
+  max-width: 700px;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  .reader > .banner {
+    font-size: 22px;
+  }
+}

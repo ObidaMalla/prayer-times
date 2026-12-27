@@ -33,14 +33,11 @@ export default function SurahReader({
   const [mode, setMode] = useLocalStorage("readMode", "normal"); // الشكل المختار
   const [index, setIndex] = useState(null); // null يعني لسا ما قلّبنا
   const [saving, setSaving] = useState(false); // النافذة مفتوحة؟
+
+  const [playingAyah, setPlayingAyah] = useState(null); // رقم الآية يلي عم تنقرا
   const { bookmarks, saveBookmark } = useBookmarks();
   const swiperRef = useRef(null); // مشان الأزرار تتحكم بالـ Swiper
-  //
-
- 
- 
-
-  //
+  const playerRef = useRef(null); // مشان ننادي المشغّل
 
   // لما يتغير الشكل منعيد حساب طول الصفحة
   useEffect(() => {
@@ -135,18 +132,18 @@ export default function SurahReader({
   return (
     // الكلاس التاني بيحدد الشكل: reader--normal أو stripes أو colors
     <div className={`reader reader--${mode}`}>
+      
+            {/* زر ثابت جنب زر القائمة */}
       <button className="reader__back" onClick={onBack}>
-        → رجوع
+        <span className="reader__back-arrow">→</span> {/* السهم بدائرة */}
+        الرجوع للفهرس
       </button>
-
       {/* اللوحة فيها الاسم والرقم وعدد الآيات ومكية أو مدنية */}
       <SurahBanner surah={data} />
-
       {/* شارة الجزء */}
       <div className="reader__chips">
         <span>📖 الجزء {juz.join(" و ")}</span>
       </div>
-
       {/* المربعات التلاتة */}
       <div className="reader__modes">
         {modes.map((m) => (
@@ -159,12 +156,15 @@ export default function SurahReader({
           </button>
         ))}
       </div>
-      <SurahPlayer number={number} />
+      <SurahPlayer
+        ref={playerRef}
+        number={number}
+        onAyahChange={setPlayingAyah}
+      />{" "}
       {/* زر الحفظ */}
       <button className="mark-open" onClick={() => setSaving(true)}>
         احفظ مكاني
       </button>
-
       {saving && (
         <BookmarkDialog
           surah={data}
@@ -176,7 +176,6 @@ export default function SurahReader({
           onClose={() => setSaving(false)}
         />
       )}
-
       <Swiper
         dir="rtl"
         autoHeight // الطول حسب الصفحة المعروضة
@@ -217,11 +216,14 @@ export default function SurahReader({
                   .filter((ayah) => ayah.page === page) // آيات هالصفحة بس
                   .map((ayah) => (
                     // tone من 0 لـ 4: باقي القسمة على 5، فالألوان بتتكرر
-                                       <span
+                    <span
                       key={ayah.number}
-                      className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""} ${mark?.ayah === ayah.numberInSurah ? "reader__ayah--mark" : ""}`}
-                     
-                      >
+                      onClick={() =>
+                        playerRef.current.playOne(ayah.numberInSurah)
+                      } /* الجديد */
+                      /* آخر شرط هو الجديد: بيلوّن الآية يلي عم تنقرا */
+                      className={`reader__ayah tone-${(ayah.numberInSurah - 1) % 5} ${ayah.numberInSurah % 2 === 0 ? "even" : ""} ${mark?.ayah === ayah.numberInSurah ? "reader__ayah--mark" : ""} ${playingAyah === ayah.numberInSurah ? "reader__ayah--playing" : ""}`}
+                    >
                       {hasBasmala && ayah.numberInSurah === 1
                         ? removeBasmala(ayah.text)
                         : ayah.text}
@@ -235,7 +237,6 @@ export default function SurahReader({
           </SwiperSlide>
         ))}
       </Swiper>
-
       {/* السابقة يمين، التالية يسار */}
       <div className="reader__nav">
         <button onClick={goPrevious} disabled={isFirstPage && isFirstSurah}>

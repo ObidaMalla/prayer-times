@@ -1,4 +1,113 @@
-/* شريط المشغّل: الزر، وبعده الشريط، وبعده الوقت */
-.player { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 700px; margin: 0 auto 16px; padding: 10px 16px; border: 1px solid #e0b973; border-radius: 30px; background: rgba(0,0,0,0.4); color: #ffd782; }
-.player input { flex: 1; min-width: 140px; accent-color: #e0b973; }
-.player__button { padding: 8px 20px; border: none; border-radius: 30px; background: #e0b973; color: #29231c; font: inherit; font-weight: bold; cursor: pointer; }
+/* شريط المشغّل: أقصر بعرض متوازن ومرتب */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 520px; /* أقصر من 700px */
+  width: 100%;
+  margin: 0 auto 14px;
+  padding: 7px 14px;
+  border: 1.5px solid #e0b973;
+  border-radius: 24px;
+  background: rgba(15, 13, 10, 0.88);
+  color: #ffd782;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.player input[type="range"] {
+  flex: 1;
+  min-width: 110px;
+  accent-color: #e8890c;
+  cursor: pointer;
+}
+
+.player__button {
+  padding: 6px 16px;
+  border: 1.5px solid #e0b973;
+  border-radius: 20px;
+  background: #ffd782;
+  color: #241b10;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* الآية يلي عم تنقرا: توقف عند الخط الأحمر بدون امتداد زائد */
+.reader .reader__page .reader__ayahs .reader__ayah.reader__ayah--playing {
+  background: #ffaf69;
+  color: #1e1810;
+  border-radius: 100px;
+  padding: 0 5px 5px 0; /* قللنا الحشو الأيمن/اليسار حسب اتجاه RTL */
+  box-shadow: inset 0 0 0 2px #e8890c; /* بدل الخارجي حتى ما يطلع لبرا */
+  margin-inline-end: 0;
+  overflow: hidden;
+}
+
+/* الشريط والزر جنب بعض، وبالموبايل الزر بينزل تحت */
+.player-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.player-row .player {
+  flex: 1 1 320px;
+  max-width: 700px;
+  margin: 0;
+}
+
+/* صندوق الزر */
+.tap-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid #e0b973;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffd782;
+  cursor: pointer;
+}
+/* منخفي المربع الأصلي، وبيضل شغال بالكيبورد */
+.tap-switch input {
+  position: absolute;
+  opacity: 0;
+}
+/* مسار المفتاح */
+.tap-switch__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 20px;
+  background: #6b6b6b;
+  transition: 0.3s;
+}
+/* الدائرة البيضا */
+.tap-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.3s;
+}
+/* لما يكون مفعّل */
+.tap-switch input:checked + .tap-switch__track {
+  background: #e8890c;
+}
+.tap-switch input:checked + .tap-switch__track::after {
+  right: 23px;
+}
+.tap-switch input:focus-visible + .tap-switch__track {
+  outline: 2px solid white;
+} /* شكل الإيد على الآيات */
+.reader__ayah {
+  cursor: pointer;
+}
