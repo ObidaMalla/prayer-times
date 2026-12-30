@@ -9,16 +9,13 @@ import QuranPage from "./features/quran/pages/QuranPage";
 import BookmarksPage from "./features/quran/pages/BookmarksPage";
 import JuzPage from "./features/quran/pages/JuzPage";
 import TasbihPage from "./features/tasbih/pages/TasbihPage";
-// مع الاستيرادات
-import ExitDialog from "./shared/components/ExitDialog";
 function App() {
   // الصفحة المعروضة، وnavigate بتنقلنا وبتتذكر الترتيب
- const [page, navigate, exit] = useAppNavigation("times");
+const [page, navigate] = useAppNavigation("times");
   return (
     <div className="app">
       <WelcomeDialog />
       {/* تحت <WelcomeDialog /> */}
-<ExitDialog {...exit} />
       <SideMenu page={page} onSelect={navigate} />
 
       <Container maxWidth="lg">
