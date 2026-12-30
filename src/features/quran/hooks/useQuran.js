@@ -1,7 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import { getSurahList, getSurah, getJuz } from "../api/quranApi";
-
+ import { getSurahList, getSurah, getJuz } from "../../../api/quranApi";
 // القرآن ما بيتغير، فما منعيد الطلب (staleTime: Infinity)
 export function useSurahList() {
   return useQuery({

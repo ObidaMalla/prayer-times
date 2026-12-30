@@ -1,8 +1,7 @@
 import { useState, useRef, useImperativeHandle } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CircularProgress } from "@mui/material"; // دائرة التحميل
-import { useLocalStorage } from "../hooks/useLocalStorage"; // ⭐ لحفظ حالة الزر
-import "./SurahPlayer.css";
+import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";import "./SurahPlayer.css";
 
 // بتجيب رابط الصوت وتوقيت الآيات (7 = العفاسي)
 async function getTimings(number) {

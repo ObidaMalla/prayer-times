@@ -1,5 +1,4 @@
-import { useLocalStorage } from "./useLocalStorage"; // الحفظ بالمتصفح
-
+import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
 export function useFavoriteSurahs() {
   // منحفظ أرقام السور بس، كنص JSON
   const [saved, setSaved] = useLocalStorage("favoriteSurahs", "[]");

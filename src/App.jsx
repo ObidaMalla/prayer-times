@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Container } from "@mui/material";
-import WelcomeDialog from "./components/WelcomeDialog"; // نافذة التنبيه
-import SideMenu from "./components/SideMenu"; // القائمة الجانبية
-import Qibla from "./components/Qibla"; // صفحة القبلة
-import PrayerTimesPage from "./pages/PrayerTimesPage"; // صفحة الأوقات
-import QuranPage from "./pages/QuranPage"; // صفحة القرآن
-import JuzPage from "./pages/JuzPage"; // صفحة الأجزاء
-import BookmarksPage from "./pages/BookmarksPage"; // صفحة المحفوظات
 import "./App.css";
-
+import WelcomeDialog from "./shared/components/WelcomeDialog";
+import SideMenu from "./shared/components/SideMenu";
+import Qibla from "./features/qibla/components/Qibla";
+import PrayerTimesPage from "./features/prayer-times/pages/PrayerTimesPage";
+import QuranPage from "./features/quran/pages/QuranPage";
+import BookmarksPage from "./features/quran/pages/BookmarksPage";
+import JuzPage from "./features/quran/pages/JuzPage";
 function App() {
   // الصفحة المعروضة
   const [page, setPage] = useState("times");

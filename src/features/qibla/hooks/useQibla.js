@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query"; // لإدارة التحميل والخطأ والبيانات
-import { getQibla } from "../api/qiblaApi";  
-
+import { getQibla } from "../../../api/qiblaApi";
 function getPosition() { // بتجيب موقعك من المتصفح
   // Promise متل Future: resolve للنجاح، و reject للفشل
   return new Promise((resolve, reject) => {

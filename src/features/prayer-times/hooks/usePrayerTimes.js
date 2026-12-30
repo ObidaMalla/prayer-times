@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPrayerTimes } from "../api/prayerApi";
-
+import { getPrayerTimes } from "../../../api/prayerApi";
 // custom hook: اسمه لازم يبلش بـ use
 /*export function usePrayerTimes(city) {
   return useQuery({

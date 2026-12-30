@@ -1,7 +1,6 @@
-import { useLocalStorage } from "./useLocalStorage"; // الحفظ بالمتصفح
-import { getGovernorates } from "../data/locations"; // محافظات الدولة
+ import { getGovernorates } from "../data/locations"; // محافظات الدولة
 import { MAKKAH } from "../data/prayers"; // الموقع الافتراضي
-
+import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
 // كل شي بيخص اختيار المكان  
 export function useSelectedLocation() {
   // محفوظين بالمتصفح، وأول مرة بيكونوا فاضيين

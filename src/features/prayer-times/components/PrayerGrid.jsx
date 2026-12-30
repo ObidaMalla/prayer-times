@@ -1,6 +1,6 @@
 import PrayerCard from "./PrayerCard"; // كرت الصلاة
 import { prayers } from "../data/prayers"; // قائمة الصلوات
-import { formatTime } from "../utils/formatTime"; // صيغة 12 ساعة
+import { formatTime } from "../../../shared/utils/formatTime"; // صيغة 12 ساعة
 import "./PrayerGrid.css";
 
 // timings: الأوقات من الـ API، currentKey: الصلاة الحالية

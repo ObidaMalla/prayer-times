@@ -3,13 +3,12 @@ import { Alert, Button, CircularProgress } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react"; // مكتبة السحب
 import "swiper/css";
 import { useJuz } from "../hooks/useQuran";
-import { useLocalStorage } from "../hooks/useLocalStorage"; // لحفظ شكل القراءة
 import { useBookmarks } from "../hooks/useBookmarks"; // المحفوظات
 import SurahBanner from "./SurahBanner"; // لوحة اسم السورة
 import BookmarkDialog from "./BookmarkDialog"; // نافذة الحفظ
 import "./SurahReader.css"; // نفس تنسيق قراءة السورة
 import "./JuzReader.css";
- 
+ import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
 // منرمي أول 4 كلمات (البسملة)
 const removeBasmala = (text) => text.trim().split(/\s+/).slice(4).join(" ");
 

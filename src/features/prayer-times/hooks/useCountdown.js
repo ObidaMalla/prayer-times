@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { formatTime } from "../utils/formatTime";
-// منحول الوقت لثواني مشان يسهل الطرح: "01:00" تصير 3600
+import { formatTime } from "../../../shared/utils/formatTime";// منحول الوقت لثواني مشان يسهل الطرح: "01:00" تصير 3600
 function toSeconds(time) {
   const [h, m, s = 0] = time.split(":").map(Number);
   return h * 3600 + m * 60 + s;

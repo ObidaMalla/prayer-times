@@ -1,5 +1,4 @@
-import { useLocalStorage } from "./useLocalStorage"; // الحفظ بالمتصفح
-
+import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
 export function useBookmarks() {
   // localStorage بيحفظ نص بس، فمنحفظ المصفوفة كـ JSON
   const [saved, setSaved] = useLocalStorage("quranBookmarks", "[]");

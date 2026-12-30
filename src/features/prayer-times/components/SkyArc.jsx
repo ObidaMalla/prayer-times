@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { formatTime } from "../utils/formatTime"; // نفس صيغة الكروت
+import { formatTime } from "../../../shared/utils/formatTime"; // نفس صيغة الكروت
 import "./SkyArc.css"; // تنسيق الدائرة
 
 const CENTER = 300; // مركز الدائرة أفقياً
@@ -25,7 +25,10 @@ const toMinutes = (time) => {
 // مكان نقطة حسب الزاوية: 0 فوق، ومع عقارب الساعة
 const pointAt = (angle, radius = RADIUS) => {
   const rad = (angle * Math.PI) / 180;
-  return { x: CENTER + radius * Math.sin(rad), y: MIDDLE - radius * Math.cos(rad) };
+  return {
+    x: CENTER + radius * Math.sin(rad),
+    y: MIDDLE - radius * Math.cos(rad),
+  };
 };
 
 // رسم قوس من زاوية لزاوية
@@ -39,7 +42,7 @@ const arc = (from, to) => {
 export default function SkyArc({ timings, timezone }) {
   const [now, setNow] = useState(new Date());
 
-   // منحدّث كل ثانية، مشان تضل الساعة متطابقة مع الهيدر
+  // منحدّث كل ثانية، مشان تضل الساعة متطابقة مع الهيدر
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000); // 1000 ميلي ثانية = ثانية
     return () => clearInterval(id); // منوقف المؤقت لما ينشال المكون
@@ -65,7 +68,10 @@ export default function SkyArc({ timings, timezone }) {
       <svg viewBox="0 0 600 540" className="sky__svg">
         {/* النهار ذهبي، والليل أزرق */}
         <path d={arc(angleOf(sunrise), angleOf(sunset))} className="sky__day" />
-        <path d={arc(angleOf(sunset), angleOf(sunrise))} className="sky__night" />
+        <path
+          d={arc(angleOf(sunset), angleOf(sunrise))}
+          className="sky__night"
+        />
 
         {/* نقطة واسم ووقت لكل صلاة */}
         {marks.map(([label, key]) => {
@@ -75,18 +81,52 @@ export default function SkyArc({ timings, timezone }) {
           return (
             <g key={key}>
               <circle cx={dot.x} cy={dot.y} r="7" className="sky__dot" />
-              <text x={text.x} y={text.y - 6} textAnchor="middle" className="sky__label">{label}</text>
-              <text x={text.x} y={text.y + 18} textAnchor="middle" className="sky__time">{formatTime(timings[key])}</text>
+              <text
+                x={text.x}
+                y={text.y - 6}
+                textAnchor="middle"
+                className="sky__label"
+              >
+                {label}
+              </text>
+              <text
+                x={text.x}
+                y={text.y + 18}
+                textAnchor="middle"
+                className="sky__time"
+              >
+                {formatTime(timings[key])}
+              </text>
             </g>
           );
         })}
 
         {/* الساعة هلأ بنص الدائرة */}
-        <text x={CENTER} y={MIDDLE - 14} textAnchor="middle" className="sky__label">الساعة هلأ</text>
-        <text x={CENTER} y={MIDDLE + 28} textAnchor="middle" className="sky__clock">{formatTime(clock)}</text>
+        <text
+          x={CENTER}
+          y={MIDDLE - 14}
+          textAnchor="middle"
+          className="sky__label"
+        >
+          الساعة هلأ
+        </text>
+        <text
+          x={CENTER}
+          y={MIDDLE + 28}
+          textAnchor="middle"
+          className="sky__clock"
+        >
+          {formatTime(clock)}
+        </text>
 
         {/* الشمس أو القمر */}
-        <text x={body.x} y={body.y} textAnchor="middle" dominantBaseline="central" className="sky__body">
+        <text
+          x={body.x}
+          y={body.y}
+          textAnchor="middle"
+          dominantBaseline="central"
+          className="sky__body"
+        >
           {isDay ? "☀️" : "🌙"}
         </text>
       </svg>

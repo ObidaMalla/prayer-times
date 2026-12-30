@@ -1,5 +1,5 @@
 import { Alert, Button, LinearProgress } from "@mui/material";
-import Header from "../components/Header";  
+import Header from "../../../shared/components/Header";
 import LocationSelect from "../components/LocationSelect"; // اختيار المكان
 import PrayerGrid from "../components/PrayerGrid"; // الكروت
 import { useSelectedLocation } from "../hooks/useSelectedLocation"; // المكان
@@ -23,19 +23,21 @@ export default function PrayerTimesPage() {
   // الأوقات حسب الإحداثيات
   const { data, isPending, isError, refetch } = usePrayerTimes(
     location.latitude,
-    location.longitude
+    location.longitude,
   );
 
   // التاريخ والعداد والصلاة الحالية
   const { today, nextName, countdown, currentKey } = useCountdown(
     prayers,
     data?.timings,
-    data?.meta.timezone
+    data?.meta.timezone,
   );
 
   // التاريخ الهجري كنص، وفاضي لحتى يوصل الرد
   const hijri = data?.date.hijri;
-  const hijriDate = hijri ? `${hijri.day} ${hijri.month.ar} ${hijri.year} هـ` : "";
+  const hijriDate = hijri
+    ? `${hijri.day} ${hijri.month.ar} ${hijri.year} هـ`
+    : "";
 
   return (
     <>
@@ -64,12 +66,16 @@ export default function PrayerTimesPage() {
         <Alert
           severity="error"
           sx={{ marginTop: 2 }}
-          action={<Button color="inherit" onClick={() => refetch()}>إعادة المحاولة</Button>}
+          action={
+            <Button color="inherit" onClick={() => refetch()}>
+              إعادة المحاولة
+            </Button>
+          }
         >
           تعذر جلب أوقات الصلاة
         </Alert>
       )}
-<SkyArc timings={data?.timings} timezone={data?.meta.timezone} />
+      <SkyArc timings={data?.timings} timezone={data?.meta.timezone} />
       <PrayerGrid timings={data?.timings} currentKey={currentKey} />
     </>
   );
