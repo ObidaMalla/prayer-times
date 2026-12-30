@@ -1,17 +1,9 @@
 import { useState, useRef, useImperativeHandle } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CircularProgress } from "@mui/material"; // دائرة التحميل
-import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";import "./SurahPlayer.css";
-
-// بتجيب رابط الصوت وتوقيت الآيات (7 = العفاسي)
-async function getTimings(number) {
-  const response = await fetch(
-    `https://api.quran.com/api/v4/chapter_recitations/7/${number}?segments=true`
-  );
-  if (!response.ok) throw new Error("فشل جلب التوقيت");
-  const result = await response.json();
-  return result.audio_file;
-}
+  import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
+import { getTimings } from "../../../api/quranApi";
+import "./SurahPlayer.css";
 
 // بتحوّل الثواني لشكل 1:05، وإذا في ساعات 1:02:05
 function formatDuration(seconds) {

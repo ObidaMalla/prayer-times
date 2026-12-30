@@ -131,12 +131,7 @@ export default function SurahReader({
   return (
     // الكلاس التاني بيحدد الشكل: reader--normal أو stripes أو colors
     <div className={`reader reader--${mode}`}>
-      
-            {/* زر ثابت جنب زر القائمة */}
-      <button className="reader__back" onClick={onBack}>
-        <span className="reader__back-arrow">→</span> {/* السهم بدائرة */}
-        الرجوع للفهرس
-      </button>
+       
       {/* اللوحة فيها الاسم والرقم وعدد الآيات ومكية أو مدنية */}
       <SurahBanner surah={data} />
       {/* شارة الجزء */}
