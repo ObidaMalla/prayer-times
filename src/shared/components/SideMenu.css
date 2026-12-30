@@ -1,53 +1,83 @@
-.menu-button {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 10;
-  width: 48px;
-  height: 48px;
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
+.sm-toggle, .sm-close {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1px solid #e0b973;
-  background: #15110d;
+  border: 1px solid #e0b97399;
+  background: #12162b;
   color: #ffd782;
-  font-size: 22px;
   cursor: pointer;
-  transition: transform 0.3s;
 }
-.menu-button:hover {
-  transform: rotate(90deg);
+.sm-toggle { position: fixed; top: 12px; right: 12px; z-index: 10; }
+.sm-toggle svg, .sm-close svg, .sm-item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.menu.MuiPaper-root {
-  width: 20%;
-  min-width: 240px;
-  padding: 24px 12px;
-  background: #29231c;
-  color: white;
+.sm-paper.MuiPaper-root {
+  width: min(340px, 86vw);
+  padding: 20px 16px;
+  box-sizing: border-box;
+  color: #f7ecd2;
+  background: linear-gradient(#070a18, #141b38);
+  border-left: 1px solid #e0b97366;
+  border-radius: 28px 0 0 28px;
 }
-.menu__item {
-  display: block;
+.sm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.sm-head h2 { margin: 0; font: 700 28px "Amiri", serif; color: #ffd782; }
+
+/* كحلي وذهبي فقط */
+.sm-body { min-height: 100%; }
+.sm-head { padding-bottom: 14px; border-bottom: 1px solid #e0b97340; }
+.sm-grid { display: flex; flex-direction: column; gap: 6px; }
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
   width: 100%;
-  margin-bottom: 12px;
-  padding: 14px;
+  padding: 9px 14px;
   border: 1px solid transparent;
-  border-radius: 30px;
-  background: none;
-  color: white;
-  font: inherit;
-  text-align: right;
+  border-radius: 40px;
+  background: transparent;
+  color: #f3ead6;
+  font: 700 20px "Amiri", serif;
   cursor: pointer;
-  transition: 0.3s;
+  animation: sm-wave 0.9s cubic-bezier(0.25, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
+  transition: background 0.35s, border-color 0.35s;
 }
-.menu__item:hover {
-  border-color: #e0b973;
-  padding-right: 24px;
+/* الأيقونة داخل نجمة ثمانية */
+.sm-star { position: relative; display: grid; place-items: center; width: 42px; height: 42px; flex: none; color: #ffd782; }
+.sm-star::before, .sm-star::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #e0b973aa;
+  border-radius: 4px;
+  transition: rotate 0.6s, background 0.35s;
 }
-.menu__item--active {
-  background: #e0b973;
-  color: #29231c;
-  font-weight: bold;
+.sm-star::after { rotate: 45deg; }
+.sm-star svg { position: relative; z-index: 1; }
+.sm-item:hover { background: #e0b97314; border-color: #e0b97355; }
+.sm-item:hover .sm-star::before { rotate: 45deg; }
+.sm-item:hover .sm-star::after { rotate: 90deg; }
+.sm-item.sm-active { background: linear-gradient(270deg, #e0b97340, #e0b97308); border-color: #e0b973; color: #ffe3a3; }
+.sm-item.sm-active .sm-star { color: #17130c; }
+.sm-item.sm-active .sm-star::before, .sm-item.sm-active .sm-star::after { background: #e8c468; border-color: #e8c468; }
+
+/* تدخل الخيارات على شكل موجة هادية */
+@keyframes sm-wave {
+  0% { opacity: 0; transform: translate(60px, 14px); filter: blur(6px); }
+  55% { opacity: 1; transform: translate(-7px, -2px); filter: blur(0); }
+  100% { opacity: 1; transform: none; }
 }
-@media (max-width: 900px) {
-  .menu.MuiPaper-root {
-    width: 70%;
-  }
-}
+
+.sm-toggle:focus-visible, .sm-close:focus-visible, .sm-item:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sm-item { animation: none; } }
