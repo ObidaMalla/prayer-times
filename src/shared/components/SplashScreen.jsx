@@ -11,12 +11,12 @@ const TAKBIR = [0,-122, -2,-186, -4,-214, -3,-62, 0,-7, -20,-160, -18,-196, 0];
 const FOLD   = [0,-122, -2,-186, -5,-213, -3,-62, 0,-7, 8,-150, -20,-150, -18];
 const RUKU   = [10,-119, -54,-124, -82,-127, 3,-61, 0,-7, -30,-96, -5,-68, -80];
 const KNEEL  = [10,-68, -14,-130, -20,-158, -30,-10, 28,-9, -16,-94, -30,-60, -35];
-const SUJUD  = [4,-62, -52,-36, -78,-16, -26,-11, 34,-9, -38,-16, -66,-6, -120];
+const SUJUD  = [4,-62, -52,-36, -78,-16, -26,-11, 30,-22, -38,-16, -66,-6, -120];
 const SIT    = [22,-32, 14,-96, 11,-124, -36,-13, 28,-9, -2,-62, -28,-24, -15];
 
 // [وقت الوصول، الوضعية]
 const KEYS = [
-  [3.5,STAND], [4.2,TAKBIR], [4.7,TAKBIR], [5.4,FOLD], [6.2,FOLD], [7.1,RUKU], [8.4,RUKU],
+  [3.5,STAND], [4.2,TAKBIR], [4.7,TAKBIR], [5.4,FOLD], [6.8,FOLD], [7.5,RUKU], [8.4,RUKU],
   [9.2,STAND], [9.8,STAND], [10.6,KNEEL], [11.4,SUJUD], [12.4,SUJUD], [13.2,SIT], [13.8,SIT],
   [14.6,SUJUD], [15.6,SUJUD], [16.5,SIT], [20,SIT],
 ];
@@ -33,10 +33,11 @@ function poseAt(t) {
   return a.map((v, j) => v + (b[j] - v) * k);
 }
 
-// التسليم: يمين (نحونا) ثم يسار
+// التسليم: الرجل متجه لليسار ونحن نرى جانبه الأيسر،
+// فيمينه بعيد عنا (سالب) ويساره نحونا (موجب). اليمين أولاً
 const turnAt = (t) =>
-  t > 17.2 && t < 18.2 ? Math.sin((t - 17.2) * Math.PI) :
-  t > 18.4 && t < 19.4 ? -Math.sin((t - 18.4) * Math.PI) : 0;
+  t > 17.2 && t < 18.2 ? -Math.sin((t - 17.2) * Math.PI) :
+  t > 18.4 && t < 19.4 ? Math.sin((t - 18.4) * Math.PI) : 0;
 
 // شكل انسيابي بين نقطتين بعرضين مختلفين
 const Taper = ({ a, b, r1, r2, c, e = 0 }) => {
@@ -90,7 +91,7 @@ function Man({ t }) {
   const hip = [hx, hy], sh = [sx, sy + 5];
 
   const leg = (s) => {
-    const x = ax + s * 22 * Math.sin(w) * amp + s * 3;
+    const x = ax - s * 15 * Math.sin(w) * amp + s * 3; // القدم المرفوعة تتقدم لليسار
     const y = ay - Math.max(0, s * Math.cos(w)) * 10 * amp;
     const knee = walking ? [(hx + x) / 2 - 6 * amp, (hy + y) / 2] : [kx + s * 3, ky];
     // طرف الثوب ينتهي قبل الكاحل حتى تظهر القدم
@@ -99,6 +100,8 @@ function Man({ t }) {
     return { knee, ankle: [x, y], hem };
   };
   const far = leg(-1), near = leg(1);
+  // 0 = القدم مبسوطة، 1 = منتصبة على الأصابع (السجود)
+  const tuck = walking ? 0 : Math.min(1, Math.max(0, (-9 - ay) / 13));
 
   const thobe = (c, e) => (
     <g>
@@ -116,7 +119,6 @@ function Man({ t }) {
   const arm = () => {
     const swing = -20 * Math.sin(w) * amp;
     const elbow = [ex + swing / 2, ey], hand = [mx + swing, my];
-    const angle = Math.atan2(hand[1] - elbow[1], hand[0] - elbow[0]) * 180 / Math.PI;
     const sleeve = (c, e) => (
       <g>
         <Taper a={sh} b={elbow} r1={11} r2={8} c={c} e={e} />
@@ -125,9 +127,6 @@ function Man({ t }) {
     );
     return (
       <g>
-        <g transform={`translate(${hand}) rotate(${angle})`}>
-          <path d="M0 -5Q10 -6 17 -1Q18 3 12 3L7 3L9 7Q4 8 0 4Z" fill="#c98f6a" />
-        </g>
         {sleeve("#b9b19d", 3)}
         {sleeve("#fbf9f3", 0)}
       </g>
@@ -143,7 +142,7 @@ function Man({ t }) {
         const skin = i ? "#c08763" : "#a36e4f";
         return (
           <g key={i}>
-            <path transform={`translate(${l.ankle}) scale(1.25)`} fill={skin} stroke="#6e4630" strokeWidth="1"
+            <path transform={`translate(${l.ankle}) rotate(${-60 * tuck}) scale(1.25)`} fill={skin} stroke="#6e4630" strokeWidth="1"
               d="M5 -4Q10 4 3 5H-15Q-18 0 -9 -1L-4 -5Z" />
           </g>
         );

@@ -1,358 +1,75 @@
 @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
-.sp-ayah {
-  margin: 0;
-  padding: 0 12px;
-  max-width: 560px;
-  text-align: center;
-  color: #ffe9a8;
-  opacity: 0;
-  font:
-    clamp(16px, 4.2vw, 24px)/1.8 "Amiri",
-    serif;
-  transition: opacity 1.5s;
-  text-shadow:
-    0 0 14px #ffb92e,
-    0 2px 4px #000;
-}
-.sp-ayah.sp-show {
-  opacity: 1;
-}
-.sp-ayah small {
-  display: block;
-  font-size: 0.65em;
-}
-.sp-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: max(12px, env(safe-area-inset-top)) 8px
-    max(8px, env(safe-area-inset-bottom));
-  background: #07292b;
-}
-.sp-splash > .sp-scene {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  animation: sp-zoom 20s ease-out both;
-}
-.sp-beads {
-  flex: none;
-  width: min(340px, 90%);
-  height: auto;
-}
-.sp-top {
-  display: grid;
-  width: 100%;
-  justify-items: center;
-  align-items: center;
-}
-.sp-top > p {
-  grid-area: 1 / 1;
-}
-.sp-hello {
-  margin: 0;
-  color: #fff4cf;
-  font:
-    700 30px "Amiri",
-    serif;
-  transition: opacity 1s;
-  text-shadow: 0 0 16px #ffb92e;
-}
-.sp-hello.sp-gone {
-  opacity: 0;
-}
-.sp-splash > .sp-burst {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  margin: -50px 0 0 -50px;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  animation: sp-burst 0.8s ease-out;
-}
-@keyframes sp-burst {
-  from {
-    opacity: 1;
-    transform: scale(0.2) rotate(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.3) rotate(60deg);
-  }
-}
-.sp-slot {
-  height: 60px;
-  flex: none;
-  display: flex;
-  align-items: center;
-}
-.sp-slot button {
-  font:
-    700 19px "Amiri",
-    serif;
-  border-radius: 24px;
-  cursor: pointer;
-}
-.sp-slot .sp-enter {
-  background: #e8c468;
-  color: #07292b;
-  border: 0;
-  padding: 8px 32px;
-  animation: sp-pulse 1.6s infinite;
-}
-.sp-slot .sp-skip {
-  background: #ffffff14;
-  color: #fff4cf;
-  border: 1px solid #e8c46888;
-  padding: 4px 28px;
-  font-size: 16px;
-}
-.sp-slot button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-.sp-leaf {
-  transition: transform 1.6s ease-in-out;
-}
-.sp-leaf.sp-open {
-  transform: scaleX(0.08);
-}
-.sp-fly {
-  opacity: 0;
-  animation: sp-fly 2.4s ease-out infinite;
-}
-.sp-spark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sp-spark 1.2s ease-in-out infinite;
-}
-.sp-splash > :not(.sp-sky) {
-  position: relative;
-  z-index: 1;
-}
-.sp-splash::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 40%, #fff, #ffe39a 45%, #d9a53a);
-  transition: opacity 1s ease-in;
-}
-.sp-splash.sp-finale::after {
-  opacity: 1;
-}
-.sp-sky,
-.sp-dawn {
-  position: absolute;
-  inset: 0;
-}
-.sp-sky {
-  background: linear-gradient(#020818, #0b2a4a 55%, #07292b);
-}
-.sp-dawn {
-  background: linear-gradient(#1d2b64, #b5603f 55%, #f0b35a);
-  opacity: 0;
-  transition: opacity 6s;
-}
-.sp-lit .sp-dawn {
-  opacity: 0.8;
-}
-.sp-star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #fff;
-  animation: sp-twinkle 3s infinite;
-}
-.sp-moon {
-  position: absolute;
-  top: 3%;
-  right: 5%;
-  width: 36px;
-  filter: drop-shadow(0 0 12px #ffe9a8);
-}
-.sp-lantern {
-  position: absolute;
-  top: 0;
-  width: 8%;
-  max-width: 46px;
-  transform-origin: top;
-  animation: sp-swing 3.4s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 14px #ffb92e);
-}
-.sp-rays {
-  animation: sp-glow 2.5s ease-in-out infinite alternate;
-}
-.sp-dust {
-  opacity: 0;
-  animation: sp-rise 4s linear infinite;
-}
-@keyframes sp-twinkle {
-  50% {
-    opacity: 0.15;
-  }
-}
-@keyframes sp-swing {
-  from {
-    transform: rotate(-4deg);
-  }
-  to {
-    transform: rotate(4deg);
-  }
-}
-@keyframes sp-zoom {
-  from {
-    transform: scale(0.96);
-  }
-  to {
-    transform: scale(1.03);
-  }
-}
-@keyframes sp-glow {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes sp-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-260px);
-  }
-}
-@keyframes sp-pulse {
-  0% {
-    box-shadow: 0 0 0 0 #ffd866aa;
-  }
-  100% {
-    box-shadow: 0 0 0 18px #ffd86600;
-  }
-}
-@keyframes sp-fly {
-  0% {
-    opacity: 0;
-    transform: translate(0, -60px) scale(0.3);
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), var(--y)) scale(1.2);
-  }
-}
-@keyframes sp-spark {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sp-splash *,
-  .sp-slot button.sp-enter {
-    animation: none !important;
-  }
-}
+.sp-ayah { margin: 0; padding: 0 12px; max-width: 560px; text-align: center; color: #ffe9a8; opacity: 0;
+  font: clamp(16px, 4.2vw, 24px)/1.8 "Amiri", serif; transition: opacity 1.5s; text-shadow: 0 0 14px #ffb92e, 0 2px 4px #000; }
+.sp-ayah.sp-show { opacity: 1; }
+.sp-ayah small { display: block; font-size: .65em; }
+.sp-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
+  align-items: center; box-sizing: border-box; overflow: hidden;
+  padding: max(12px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  background: #07292b; }
+.sp-splash > .sp-scene { flex: 1; min-height: 0; width: 100%; animation: sp-zoom 20s ease-out both; }
+.sp-beads { flex: none; width: min(340px, 90%); height: auto; }
+.sp-top { display: grid; width: 100%; justify-items: center; align-items: center; }
+.sp-top > p { grid-area: 1 / 1; }
+.sp-hello { margin: 0; color: #fff4cf; font: 700 30px "Amiri", serif; transition: opacity 1s; text-shadow: 0 0 16px #ffb92e; }
+.sp-hello.sp-gone { opacity: 0; }
+.sp-splash > .sp-burst { position: absolute; width: 100px; height: 100px; margin: -50px 0 0 -50px; z-index: 3;
+  pointer-events: none; opacity: 0; animation: sp-burst .8s ease-out; }
+@keyframes sp-burst { from { opacity: 1; transform: scale(.2) rotate(0); } to { opacity: 0; transform: scale(1.3) rotate(60deg); } }
+.sp-slot { height: 60px; flex: none; display: flex; align-items: center; }
+.sp-slot button { font: 700 19px "Amiri", serif; border-radius: 24px; cursor: pointer; }
+.sp-slot .sp-enter { background: #e8c468; color: #07292b; border: 0; padding: 8px 32px; animation: sp-pulse 1.6s infinite; }
+.sp-slot .sp-skip { background: #ffffff14; color: #fff4cf; border: 1px solid #e8c46888; padding: 4px 28px; font-size: 16px; }
+.sp-slot button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sp-leaf { transition: transform 1.6s ease-in-out; }
+.sp-leaf.sp-open { transform: scaleX(.08); }
+.sp-fly { opacity: 0; animation: sp-fly 2.4s ease-out infinite; }
+.sp-spark { transform-box: fill-box; transform-origin: center; animation: sp-spark 1.2s ease-in-out infinite; }
+.sp-splash > :not(.sp-sky) { position: relative; z-index: 1; }
+.sp-splash::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 40%, #fff, #ffe39a 45%, #d9a53a); transition: opacity 1s ease-in; }
+.sp-splash.sp-finale::after { opacity: 1; }
+.sp-sky, .sp-dawn { position: absolute; inset: 0; }
+.sp-sky { background: linear-gradient(#020818, #0b2a4a 55%, #07292b); }
+.sp-dawn { background: linear-gradient(#1d2b64, #b5603f 55%, #f0b35a); opacity: 0; transition: opacity 6s; }
+.sp-lit .sp-dawn { opacity: .8; }
+.sp-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: sp-twinkle 3s infinite; }
+.sp-moon { position: absolute; top: 3%; right: 5%; width: 36px; filter: drop-shadow(0 0 12px #ffe9a8); }
+.sp-lantern { position: absolute; top: 0; width: 8%; max-width: 46px; transform-origin: top;
+  animation: sp-swing 3.4s ease-in-out infinite alternate; filter: drop-shadow(0 0 14px #ffb92e); }
+.sp-rays { animation: sp-glow 2.5s ease-in-out infinite alternate; }
+.sp-dust { opacity: 0; animation: sp-rise 4s linear infinite; }
+@keyframes sp-twinkle { 50% { opacity: .15; } }
+@keyframes sp-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes sp-zoom { from { transform: scale(.96); } to { transform: scale(1.03); } }
+@keyframes sp-glow { from { opacity: .4; } to { opacity: 1; } }
+@keyframes sp-rise { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-260px); } }
+@keyframes sp-pulse { 0% { box-shadow: 0 0 0 0 #ffd866aa; } 100% { box-shadow: 0 0 0 18px #ffd86600; } }
+@keyframes sp-fly { 0% { opacity: 0; transform: translate(0,-60px) scale(.3); }
+  20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.2); } }
+@keyframes sp-spark { 0%,100% { opacity: 0; transform: scale(.2); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .sp-splash *, .sp-slot button.sp-enter { animation: none !important; } }
 
 /* ملء الشاشة بالكامل */
-body > .sp-splash {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  margin: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  max-width: none !important;
-}
-body > .sp-splash > .sp-sky {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-}
-body > .sp-splash > .sp-scene {
-  overflow: visible;
-  max-width: none !important;
-}
+body > .sp-splash { position: fixed !important; top: 0; left: 0; margin: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important; max-width: none !important; }
+body > .sp-splash > .sp-sky { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; max-width: none !important; }
+body > .sp-splash > .sp-scene { overflow: visible; max-width: none !important; }
 
 /* لون السما على العنصر الأساسي نفسه حتى يغطي الشاشة كلها */
-body > .sp-splash {
-  background: linear-gradient(var(--sp-sky)) !important;
-  --sp-sky: #020818, #0b2a4a 55%, #07292b;
-}
-body > .sp-splash.sp-p-morning {
-  --sp-sky: #1f5f8f, #4f97bd 55%, #07292b;
-}
-body > .sp-splash.sp-p-noon {
-  --sp-sky: #14558c, #3387bd 55%, #07292b;
-}
-body > .sp-splash.sp-p-sunset {
-  --sp-sky: #2b2a5e, #a9533f 55%, #07292b;
-}
-body > .sp-splash > .sp-sky {
-  background: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-.sp-sun {
-  position: absolute;
-  top: 3%;
-  right: 5%;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #ffe27a;
-  box-shadow: 0 0 28px 8px #ffd24d99;
-  display: none;
-}
-.sp-p-morning .sp-sun,
-.sp-p-noon .sp-sun {
-  display: block;
-}
-.sp-p-morning .sp-moon,
-.sp-p-noon .sp-moon,
-.sp-p-morning .sp-sky .sp-star,
-.sp-p-noon .sp-sky .sp-star {
-  display: none;
-}
-.sp-p-morning .sp-dawn,
-.sp-p-noon .sp-dawn {
-  display: none;
-}
-.sp-p-morning .sp-hello,
-.sp-p-noon .sp-hello,
-.sp-p-morning .sp-ayah,
-.sp-p-noon .sp-ayah {
-  text-shadow:
-    0 2px 6px #000,
-    0 0 3px #000;
-}
+body > .sp-splash { background: linear-gradient(var(--sp-sky)) !important; --sp-sky: #020818, #0b2a4a 55%, #07292b; }
+body > .sp-splash.sp-p-morning { --sp-sky: #1f5f8f, #4f97bd 55%, #07292b; }
+body > .sp-splash.sp-p-noon { --sp-sky: #14558c, #3387bd 55%, #07292b; }
+body > .sp-splash.sp-p-sunset { --sp-sky: #2b2a5e, #a9533f 55%, #07292b; }
+body > .sp-splash > .sp-sky { background: none !important; margin: 0 !important; padding: 0 !important; }
+.sp-sun { position: absolute; top: 3%; right: 5%; width: 40px; height: 40px; border-radius: 50%;
+  background: #ffe27a; box-shadow: 0 0 28px 8px #ffd24d99; display: none; }
+.sp-p-morning .sp-sun, .sp-p-noon .sp-sun { display: block; }
+.sp-p-morning .sp-moon, .sp-p-noon .sp-moon, .sp-p-morning .sp-sky .sp-star, .sp-p-noon .sp-sky .sp-star { display: none; }
+.sp-p-morning .sp-dawn, .sp-p-noon .sp-dawn { display: none; }
+.sp-p-morning .sp-hello, .sp-p-noon .sp-hello, .sp-p-morning .sp-ayah, .sp-p-noon .sp-ayah { text-shadow: 0 2px 6px #000, 0 0 3px #000; }
+
+/* نجوم اللمس فوق المشهد بدون ما تاخد مساحة وتصغّره */
+body > .sp-splash > .sp-burst { position: absolute; }
+/* منع تكبير المتصفح وتحديد النص عند اللمس المتكرر */
+body > .sp-splash { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
