@@ -12,6 +12,7 @@ const pages = [
   { key: "juz", label: "📚 أجزاء القرآن" },
   { key: "favorites", label: "⭐ آياتي المفضلة" },
   { key: "bookmarks", label: "🔖 المحفوظات" },
+  { key: "tasbih", label: "📿 المسبحة" },
 ];
 
 export default function SideMenu({ page, onSelect }) {

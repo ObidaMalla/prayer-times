@@ -8,6 +8,7 @@ import PrayerTimesPage from "./features/prayer-times/pages/PrayerTimesPage";
 import QuranPage from "./features/quran/pages/QuranPage";
 import BookmarksPage from "./features/quran/pages/BookmarksPage";
 import JuzPage from "./features/quran/pages/JuzPage";
+import TasbihPage from "./features/tasbih/pages/TasbihPage";
 function App() {
   // الصفحة المعروضة
   const [page, setPage] = useState("times");
@@ -25,6 +26,7 @@ function App() {
         {page === "juz" && <JuzPage />}
         {page === "favorites" && <QuranPage onlyFavorites />}
         {page === "bookmarks" && <BookmarksPage />}
+        {page === "tasbih" && <TasbihPage />}
       </Container>
     </div>
   );
