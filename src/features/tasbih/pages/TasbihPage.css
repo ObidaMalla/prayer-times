@@ -240,3 +240,23 @@
 .tasbih .tasbih__resume strong { font-size: 1.7rem; color: #8a5a0a; }
 .tasbih .tasbih__sheet > div button:last-child:not(.tasbih__resume) { border-color: #ff9a9a80; color: #ffc4c4; }
 .tasbih .sky-toggle { border-radius: 999px; border: 2px solid #e0b973; box-shadow: 0 4px 14px #0006; }
+
+/* بدون وميض عند الكبس على الموبايل */
+.tasbih,
+.tasbih * {
+  -webkit-tap-highlight-color: transparent;
+}
+.tasbih canvas:focus {
+  outline: none;
+}
+
+/* زر الحفظ جنب زر النهار والليل */
+.tasbih .sky-toggle {
+  min-width: 100px;
+}
+.tasbih footer button:nth-child(4):nth-last-child(3) {
+  top: 14px;
+  left: 130px;
+  translate: none;
+  padding: 9px 22px;
+}

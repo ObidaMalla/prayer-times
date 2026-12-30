@@ -4,9 +4,21 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 // مفتاح wood هو الافتراضي بالصفحة
 export const materials = {
-  wood: { label: "عقيق أحمر", colors: ["#d0414d", "#6d0712", "#2a0005"], bead: "#5c040c" },
-  amber: { label: "كهرمان", colors: ["#ffd36b", "#c2600a", "#4a1802"], bead: "#b85a06" },
-  black: { label: "عقيق أسود", colors: ["#7d818c", "#15161b", "#020203"], bead: "#0b0b0e" },
+  wood: {
+    label: "عقيق أحمر",
+    colors: ["#d0414d", "#6d0712", "#2a0005"],
+    bead: "#5c040c",
+  },
+  amber: {
+    label: "كهرمان",
+    colors: ["#ffd36b", "#c2600a", "#4a1802"],
+    bead: "#b85a06",
+  },
+  black: {
+    label: "عقيق أسود",
+    colors: ["#7d818c", "#15161b", "#020203"],
+    bead: "#0b0b0e",
+  },
 };
 
 // نقطة مضيئة ناعمة للدوّامة
@@ -30,7 +42,11 @@ export function createBeads(canvas, getState) {
   let offset = getState().count;
   let frame;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -51,9 +67,21 @@ export function createBeads(canvas, getState) {
     parent.add(mesh);
     return mesh;
   };
-  const bead = new THREE.MeshPhysicalMaterial({ roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.05 });
-  const silver = new THREE.MeshStandardMaterial({ color: "#d5d5d8", metalness: 1, roughness: 0.3 });
-  const gold = new THREE.MeshStandardMaterial({ color: "#d9a43c", metalness: 1, roughness: 0.25 });
+  const bead = new THREE.MeshPhysicalMaterial({
+    roughness: 0.16,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+  });
+  const silver = new THREE.MeshStandardMaterial({
+    color: "#d5d5d8",
+    metalness: 1,
+    roughness: 0.3,
+  });
+  const gold = new THREE.MeshStandardMaterial({
+    color: "#d9a43c",
+    metalness: 1,
+    roughness: 0.25,
+  });
   const ball = new THREE.SphereGeometry(1, 40, 28);
   const disc = new THREE.TorusGeometry(1, 0.16, 10, 40);
   const rod = new THREE.CylinderGeometry(1, 1, 1, 10);
@@ -68,7 +96,14 @@ export function createBeads(canvas, getState) {
   const glow = glowTexture();
   const galaxy = new THREE.Points(
     new THREE.BufferGeometry(),
-    new THREE.PointsMaterial({ map: glow, size: 9, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    new THREE.PointsMaterial({
+      map: glow,
+      size: 9,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
   );
   const positions = new THREE.BufferAttribute(new Float32Array(DOTS * 3), 3);
   const colors = new THREE.BufferAttribute(new Float32Array(DOTS * 3), 3);
@@ -83,8 +118,24 @@ export function createBeads(canvas, getState) {
   const beads = Array.from({ length: 33 }, () => make(ball, bead));
   const spacers = [10, 21].map((i) => ({ i, mesh: make(disc, silver) }));
   // الإمام: قطعة طويلة مخروطة
-  const profile = [[0.1, -2], [0.45, -1.7], [0.35, -1.2], [0.7, -0.5], [0.95, 0.4], [0.75, 1.1], [0.35, 1.4], [0.55, 1.7], [0.1, 2]];
-  const imam = make(new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), 32), bead);
+  const profile = [
+    [0.1, -2],
+    [0.45, -1.7],
+    [0.35, -1.2],
+    [0.7, -0.5],
+    [0.95, 0.4],
+    [0.75, 1.1],
+    [0.35, 1.4],
+    [0.55, 1.7],
+    [0.1, 2],
+  ];
+  const imam = make(
+    new THREE.LatheGeometry(
+      profile.map(([x, y]) => new THREE.Vector2(x, y)),
+      32,
+    ),
+    bead,
+  );
 
   // الشرّابة: تلات سلاسل، كل وحدة بحبة وقرص (القياس بوحدة نص قطر الحبة)
   const tassel = new THREE.Group();
@@ -134,7 +185,7 @@ export function createBeads(canvas, getState) {
     bead.color.set((materials[state.material] ?? materials.wood).bead);
     // كل تسبيحة بتعطي الدوّامة دفعة
     if (state.count !== lastCount) {
-      boost = state.count % 33 === 0 ? 2 : 1;
+      boost = 0;
       lastCount = state.count;
     }
     boost *= 0.95;
@@ -146,7 +197,12 @@ export function createBeads(canvas, getState) {
       if (d.r < 0) d.r += 1;
       const angle = d.arm + spin + d.r * 6;
       const radius = R + r * 2.5 + d.r * reach + boost * 25;
-      positions.setXYZ(i, Math.cos(angle) * radius, h * 0.04 + Math.sin(angle) * radius, -150);
+      positions.setXYZ(
+        i,
+        Math.cos(angle) * radius,
+        h * 0.04 + Math.sin(angle) * radius,
+        -150,
+      );
       const light = Math.sin(d.r * Math.PI) * (0.55 + boost * 0.4);
       colors.setXYZ(i, light, light * 0.82, light * (i % 5 ? 0.5 : 1));
     });
@@ -184,16 +240,23 @@ export function createBeads(canvas, getState) {
     imam.scale.setScalar(r * 0.9);
     // الشرّابة بتتعلق من الطرف الواطي للإمام وبتتمايل
     const end = direction.y > 0 ? -1 : 1;
-    tassel.position.copy(imam.position).addScaledVector(direction, end * r * 1.7);
+    tassel.position
+      .copy(imam.position)
+      .addScaledVector(direction, end * r * 1.7);
     tassel.rotation.z = -0.25 - velocity * 20;
     tassel.scale.setScalar(r * 0.85);
 
-    thread.geometry.setFromPoints(Array.from({ length: 97 }, (_, i) => world(onRing(i / 96))));
+    thread.geometry.setFromPoints(
+      Array.from({ length: 97 }, (_, i) => world(onRing(i / 96))),
+    );
     renderer.render(scene, camera);
     frame = requestAnimationFrame(draw);
   };
 
-  const thread = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#c9a86a" }));
+  const thread = new THREE.Line(
+    new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ color: "#c9a86a" }),
+  );
   thread.frustumCulled = false;
   scene.add(thread);
 
