@@ -1,22 +1,25 @@
-import { useState } from "react";
 import { Container } from "@mui/material";
 import "./App.css";
 import WelcomeDialog from "./shared/components/WelcomeDialog";
 import SideMenu from "./shared/components/SideMenu";
+import { useAppNavigation } from "./shared/hooks/useAppNavigation";
 import Qibla from "./features/qibla/components/Qibla";
 import PrayerTimesPage from "./features/prayer-times/pages/PrayerTimesPage";
 import QuranPage from "./features/quran/pages/QuranPage";
 import BookmarksPage from "./features/quran/pages/BookmarksPage";
 import JuzPage from "./features/quran/pages/JuzPage";
 import TasbihPage from "./features/tasbih/pages/TasbihPage";
+// مع الاستيرادات
+import ExitDialog from "./shared/components/ExitDialog";
 function App() {
-  // الصفحة المعروضة
-  const [page, setPage] = useState("times");
-
+  // الصفحة المعروضة، وnavigate بتنقلنا وبتتذكر الترتيب
+ const [page, navigate, exit] = useAppNavigation("times");
   return (
     <div className="app">
       <WelcomeDialog />
-      <SideMenu page={page} onSelect={setPage} />
+      {/* تحت <WelcomeDialog /> */}
+<ExitDialog {...exit} />
+      <SideMenu page={page} onSelect={navigate} />
 
       <Container maxWidth="lg">
         {/* كل شرط بيعرض صفحته */}
