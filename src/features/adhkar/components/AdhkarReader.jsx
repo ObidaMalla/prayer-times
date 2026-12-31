@@ -1,41 +1,31 @@
 import { useState, useRef } from "react";
-import { Swiper, SwiperSlide } from "swiper/react"; // الجزء المتحرك
+import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "./AdhkarReader.css";
 
 export default function AdhkarReader({ title, items, onBack }) {
-  const [index, setIndex] = useState(0); // الذكر المعروض
-  const [done, setDone] = useState(() => items.map(() => 0)); // كم مرة انكبس كل ذكر
+  const [index, setIndex] = useState(0);
+  const [done, setDone] = useState(() => items.map(() => 0));
+  const [showDalil, setShowDalil] = useState(false);
   const swiperRef = useRef(null);
-  const [openDalil, setOpenDalil] = useState(null); // رقم الذكر يلي دليله مفتوح
-  const { count } = items[index];
+
+  const item = items[index];
   const current = done[index];
-  const finished = current === count;
-  // e: حدث الكبسة، منأخد منه الدائرة نفسها
+  const finished = current === item.count;
+  const completed = done.filter((n, i) => n === items[i].count).length;
+
+  // السما بتتحدد من العنوان
+  const theme = title.includes("صباح") ? "morning" : title.includes("مساء") ? "evening" : "sleep";
+
   const tap = (e) => {
-    if (finished) return; // خلص، ما منزيد
-
-    const last = current + 1 === count; // هاي آخر مرة؟
-
-    // اهتزاز الموبايل بالميلي ثانية: قصير، وآخر مرة رجتين
-    // ?. مشان الأجهزة يلي ما بتدعمه ما تعطي خطأ
+    if (finished) return;
+    const last = current + 1 === item.count;
     navigator.vibrate?.(last ? [100, 60, 100] : 50);
-
-    // رجّة على الشاشة: الدائرة بتروح يمين ويسار
     e.currentTarget.animate(
-      [
-        { transform: "translateX(0)" },
-        { transform: "translateX(-7px)" },
-        { transform: "translateX(7px)" },
-        { transform: "translateX(-4px)" },
-        { transform: "translateX(0)" },
-      ],
-      { duration: 250 }
+      [{ transform: "scale(1)" }, { transform: "scale(0.9)" }, { transform: "scale(1)" }],
+      { duration: 220 }
     );
-
     setDone(done.map((n, i) => (i === index ? n + 1 : n)));
-
-    // آخر كبسة: منستنى شوي لتبين الدائرة كاملة، وبعدين منقلب
     if (last) {
       setTimeout(() => {
         if (!swiperRef.current.destroyed) swiperRef.current.slideTo(index + 1);
@@ -44,66 +34,70 @@ export default function AdhkarReader({ title, items, onBack }) {
   };
 
   return (
-    <div className="dhikr" dir="rtl">
+    <div className={`dhikr dhikr--${theme}`} dir="rtl">
+      <div className="dhikr__sky" aria-hidden="true" />
+
       <header className="dhikr__head">
-        <button onClick={onBack}>→ رجوع</button>
+        <button className="dhikr__back" onClick={onBack} aria-label="رجوع">→</button>
         <h2>{title}</h2>
+        <span className="dhikr__page" dir="ltr">{index + 1}/{items.length}</span>
       </header>
 
-      {/* 75%: الأذكار، سحب بين واحد والتاني */}
-      <div className="dhikr__main">
+      {/* شريط الإنجاز */}
+      <div className="dhikr__progress">
+        <i style={{ width: `${(completed / items.length) * 100}%` }} />
+      </div>
+
+      <main className="dhikr__main">
         <Swiper
           dir="rtl"
           onSwiper={(swiper) => (swiperRef.current = swiper)}
-          onSlideChange={(swiper) => setIndex(swiper.activeIndex)}
+          onSlideChange={(swiper) => {
+            setIndex(swiper.activeIndex);
+            setShowDalil(false);
+          }}
         >
-          {items.map((item, i) => (
+          {items.map((it, i) => (
             <SwiperSlide key={i}>
-                            <div className="dhikr__slide">
-                              <div className="dhikr__content">
-                  <p>{item.text}</p>
-                  {item.source && <small>[{item.source}]</small>}
-
-                  {/* الزر والدليل بس إذا الذكر إله دليل */}
-                  {item.dalil && (
-                    <>
-                      <button
-                        className="dhikr__dalil-btn"
-                        onClick={() => setOpenDalil(openDalil === i ? null : i)} // فتح وتسكير
-                      >
-                        {openDalil === i ? "إخفاء الدليل" : "إظهار الدليل"}
-                      </button>
-                      {openDalil === i && <div className="dhikr__dalil">{item.dalil}</div>}
-                    </>
-                  )}
+              <div className="dhikr__slide">
+                <div className="dhikr__card">
+                  <p>{it.text}</p>
+                  {it.source && <small>[{it.source}]</small>}
                 </div>
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
+      </main>
+
+      <div className="dhikr__tools">
+        <span>التكرار: {item.count}</span>
+        {item.dalil && <button onClick={() => setShowDalil(true)}>الدليل</button>}
       </div>
 
-      {/* 25%: العدد، الدائرة، الإجمالي */}
       <footer className="dhikr__bar">
-        <div>
-          <small>عدد مرات الذكر</small>
-          <strong>{count}</strong>
-        </div>
+        <button className="dhikr__nav" onClick={() => swiperRef.current.slidePrev()} disabled={index === 0} aria-label="السابق">→</button>
 
         <button className="dhikr__circle" onClick={tap} aria-label="تسبيح">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="54" />
-            {/* الجزء الملون: نسبة يلي انعمل من العدد */}
-            <circle cx="60" cy="60" r="54" pathLength="100" strokeDasharray={`${(current / count) * 100} 100`} />
+            <circle cx="60" cy="60" r="54" pathLength="100" strokeDasharray={`${(current / item.count) * 100} 100`} />
           </svg>
           <span>{finished ? "✓" : current}</span>
         </button>
 
-        <div>
-          <small>إجمالي الأذكار</small>
-          <strong dir="ltr">{index + 1}/{items.length}</strong>
-        </div>
+        <button className="dhikr__nav" onClick={() => swiperRef.current.slideNext()} disabled={index === items.length - 1} aria-label="التالي">←</button>
       </footer>
+
+      {/* الدليل: ورقة بتطلع من تحت */}
+      {showDalil && (
+        <div className="dhikr__overlay" onClick={() => setShowDalil(false)}>
+          <div className="dhikr__sheet" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setShowDalil(false)}>إغلاق</button>
+            <div>{item.dalil}</div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

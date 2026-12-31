@@ -1,128 +1,102 @@
-/* بتغطي الشاشة كلها */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap");
+
 .dhikr {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(#070a18, #141b38);
-  color: #f7ecd2;
-  text-align: center;
+  position: fixed; inset: 0; z-index: 50; isolation: isolate; overflow: hidden;
+  height: 100dvh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink); text-align: center;
 }
 
-.dhikr__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid #e0b97340;
+/* الصبح: سما فاتحة وشمس طالعة */
+.dhikr--morning {
+  --bg: linear-gradient(#8fd0f4, #d9f0fb 45%, #ffe3b3);
+  --ink: #3a2a12; --card: #ffffffc4; --accent: #b4540a; --on: #fff;
+  --orb: radial-gradient(circle, #fffbe0 30%, #ffc83d 65%, #ffc83d00 72%);
+  --hill: #7fb56a;
 }
-.dhikr__head h2 {
-  margin: 0;
-  font-size: 1.2rem;
-  color: #ffd782;
+/* المسا: غروب */
+.dhikr--evening {
+  --bg: linear-gradient(#2a1b4e, #8a3d6b 50%, #f08a4b);
+  --ink: #fff1e0; --card: #2a1240b8; --accent: #ffc27a; --on: #3a1420;
+  --orb: radial-gradient(circle, #ffd27a 35%, #ff6a3d 65%, #ff6a3d00 72%);
+  --hill: #27102f;
 }
-.dhikr__head button {
-  border: none;
-  background: none;
-  color: #ffd782;
-  font: inherit;
-  cursor: pointer;
-}
-
-/* 3 مقابل 1 يعني 75% و 25% */
-.dhikr__main {
-  flex: 3;
-  min-height: 0;
-}
-.dhikr__main .swiper {
-  height: 100%;
-}
-.dhikr__slide {
-  height: 100%;
-  overflow-y: auto;
-  display: flex;
-  padding: 24px;
-  box-sizing: border-box;
-}
-.dhikr__slide p {
-  margin: auto;
-  max-width: 700px;
-  font-family: "Amiri", serif;
-  font-size: 34px;
-  line-height: 2.2;
+/* النوم: ليل وهلال ونجوم */
+.dhikr--sleep {
+  --bg: linear-gradient(#03061a, #101a44 60%, #1d2a5c);
+  --ink: #e8ecff; --card: #0b1236bf; --accent: #b9c6ff; --on: #0b1236;
+  --orb: radial-gradient(circle at 68% 38%, transparent 30%, #f4f1d0 31% 46%, #f4f1d000 62%);
+  --hill: #070b22;
 }
 
-.dhikr__bar {
-  flex: 1;
-  min-height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  background: #12162b;
-  border-top: 2px solid #e0b973;
-  border-radius: 30px 30px 0 0;
+/* الشمس أو القمر، والتلال */
+.dhikr__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dhikr__sky::before {
+  content: ""; position: absolute; width: 190px; height: 190px;
+  background: var(--orb); animation: float 6s ease-in-out infinite alternate;
 }
-.dhikr__bar small {
-  display: block;
-  opacity: 0.7;
+.dhikr--morning .dhikr__sky::before { top: 30px; left: -30px; }
+.dhikr--evening .dhikr__sky::before { bottom: 17%; left: 10%; }
+.dhikr--sleep .dhikr__sky::before { top: 40px; left: -10px; }
+.dhikr__sky::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 30%; background: var(--hill);
+  clip-path: polygon(0 45%, 18% 20%, 36% 50%, 58% 12%, 78% 42%, 100% 22%, 100% 100%, 0 100%);
 }
-.dhikr__bar strong {
-  font-size: 1.6rem;
-  color: #ffd782;
+.dhikr--sleep .dhikr__sky {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 160px 70px, #ffe9a8, transparent);
+  background-size: 190px 170px, 230px 210px, 310px 260px;
 }
 
-/* الدائرة البارزة، طالعة لفوق */
-.dhikr__circle {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  margin-top: -50px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #1b2447;
-  box-shadow: 0 10px 25px #000a;
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-.dhikr__circle:active {
-  transform: scale(0.92);
-}
-.dhikr__circle svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-} /* التعبئة من فوق */
-.dhikr__circle circle {
-  fill: none;
-  stroke: #ffffff22;
-  stroke-width: 9;
-}
-.dhikr__circle circle + circle {
-  stroke: #ffd782;
-  transition: stroke-dasharray 0.3s;
-}
-.dhikr__circle span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 2.4rem;
-  font-weight: bold;
-  color: #ffd782;
-}
-/* بيوسّط النص، والطويل بيضل ينعمله scroll */
-.dhikr__content { margin: auto; max-width: 700px; }
-.dhikr__content small { color: #ffd782; font-size: 1rem; }
+/* العنوان والرجوع */
+.dhikr__head { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 14px 14px 8px; }
+.dhikr__head h2 { margin: 0; font: 700 2rem "Aref Ruqaa", serif; color: var(--accent); }
+.dhikr__page { font-weight: bold; }
+.dhikr button { font: inherit; cursor: pointer; border: none; }
+.dhikr__back, .dhikr__nav { width: 48px; height: 48px; border-radius: 16px; background: var(--card); color: var(--ink); font-size: 1.4rem !important; }
 
-/* بالموبايل خط أصغر، مشان الآية ما تاخد scroll كتير */
-@media (max-width: 600px) { .dhikr__slide p { font-size: 26px; } }
-/* مشان البسملة تطلع بسطر لحالها */
-.dhikr__slide p { white-space: pre-line; }
+.dhikr__progress { height: 6px; margin: 0 24px; border-radius: 6px; background: var(--card); overflow: hidden; }
+.dhikr__progress i { display: block; height: 100%; background: var(--accent); transition: width 0.5s; }
 
-/* زر الدليل بسطر لحاله */
-.dhikr__dalil-btn { display: block; margin: 20px auto 0; padding: 8px 24px; border: 1px solid #7dd3fc; border-radius: 30px; background: none; color: #7dd3fc; font: inherit; cursor: pointer; }
-/* الدليل بلون مختلف عن الذكر */
-.dhikr__dalil { margin-top: 16px; padding: 16px; border-radius: 16px; background: #7dd3fc14; color: #7dd3fc; font-family: "Amiri", serif; font-size: 20px; line-height: 2.1; white-space: pre-line; }
+/* بطاقة الذكر */
+.dhikr__main { flex: 1; min-height: 0; }
+.dhikr__main .swiper { height: 100%; }
+.dhikr__slide { height: 100%; box-sizing: border-box; display: flex; padding: 16px; }
+.dhikr__card {
+  box-sizing: border-box; width: 100%; max-width: 700px; max-height: 100%; margin: auto;
+  overflow-y: auto; padding: 28px 20px; border-radius: 32px;
+  background: var(--card); backdrop-filter: blur(10px); box-shadow: 0 12px 30px #0003;
+}
+.dhikr__card p { margin: 0; font-family: "Amiri", serif; font-size: 34px; line-height: 2.2; white-space: pre-line; }
+.dhikr__card small { color: var(--accent); }
+
+/* التكرار والدليل */
+.dhikr__tools { display: flex; justify-content: center; gap: 12px; }
+.dhikr__tools > * { padding: 8px 22px; border-radius: 30px; background: var(--card); color: var(--ink); }
+.dhikr__tools button { background: var(--accent); color: var(--on); font-weight: bold; }
+
+/* العداد بالنص وحواليه السابق والتالي */
+.dhikr__bar { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); }
+.dhikr__nav:disabled { opacity: 0.35; cursor: default; }
+.dhikr__circle { position: relative; width: 140px; height: 140px; padding: 0; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 8px #ffffff26, 0 14px 30px #0005; }
+.dhikr__circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dhikr__circle circle { fill: none; stroke: #88888840; stroke-width: 9; }
+.dhikr__circle circle + circle { stroke: var(--accent); transition: stroke-dasharray 0.3s; }
+.dhikr__circle span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.8rem; font-weight: bold; color: var(--accent); }
+.dhikr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ورقة الدليل */
+.dhikr__overlay { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; background: #0008; }
+.dhikr__sheet { box-sizing: border-box; width: 100%; max-height: 70%; overflow-y: auto; padding: 20px; border-radius: 32px 32px 0 0; background: #fffaf0; color: #2b2110; font: 21px/2.1 "Amiri", serif; white-space: normal; animation: up 0.35s ease-out; }
+.dhikr__sheet div { white-space: pre-line; }
+.dhikr__sheet button { padding: 4px 20px; border-radius: 30px; background: #2b2110; color: #fffaf0; }
+
+@keyframes float { to { translate: 0 14px; } }
+@keyframes up { from { transform: translateY(100%); } }
+
+@media (max-width: 600px) {
+  .dhikr__card p { font-size: 26px; }
+  .dhikr__head h2 { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dhikr__sky::before, .dhikr__sheet { animation: none; } }
