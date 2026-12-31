@@ -1,0 +1,128 @@
+/* بتغطي الشاشة كلها */
+.dhikr {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#070a18, #141b38);
+  color: #f7ecd2;
+  text-align: center;
+}
+
+.dhikr__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e0b97340;
+}
+.dhikr__head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffd782;
+}
+.dhikr__head button {
+  border: none;
+  background: none;
+  color: #ffd782;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 3 مقابل 1 يعني 75% و 25% */
+.dhikr__main {
+  flex: 3;
+  min-height: 0;
+}
+.dhikr__main .swiper {
+  height: 100%;
+}
+.dhikr__slide {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.dhikr__slide p {
+  margin: auto;
+  max-width: 700px;
+  font-family: "Amiri", serif;
+  font-size: 34px;
+  line-height: 2.2;
+}
+
+.dhikr__bar {
+  flex: 1;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #12162b;
+  border-top: 2px solid #e0b973;
+  border-radius: 30px 30px 0 0;
+}
+.dhikr__bar small {
+  display: block;
+  opacity: 0.7;
+}
+.dhikr__bar strong {
+  font-size: 1.6rem;
+  color: #ffd782;
+}
+
+/* الدائرة البارزة، طالعة لفوق */
+.dhikr__circle {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin-top: -50px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #1b2447;
+  box-shadow: 0 10px 25px #000a;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.dhikr__circle:active {
+  transform: scale(0.92);
+}
+.dhikr__circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+} /* التعبئة من فوق */
+.dhikr__circle circle {
+  fill: none;
+  stroke: #ffffff22;
+  stroke-width: 9;
+}
+.dhikr__circle circle + circle {
+  stroke: #ffd782;
+  transition: stroke-dasharray 0.3s;
+}
+.dhikr__circle span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #ffd782;
+}
+/* بيوسّط النص، والطويل بيضل ينعمله scroll */
+.dhikr__content { margin: auto; max-width: 700px; }
+.dhikr__content small { color: #ffd782; font-size: 1rem; }
+
+/* بالموبايل خط أصغر، مشان الآية ما تاخد scroll كتير */
+@media (max-width: 600px) { .dhikr__slide p { font-size: 26px; } }
+/* مشان البسملة تطلع بسطر لحالها */
+.dhikr__slide p { white-space: pre-line; }
+
+/* زر الدليل بسطر لحاله */
+.dhikr__dalil-btn { display: block; margin: 20px auto 0; padding: 8px 24px; border: 1px solid #7dd3fc; border-radius: 30px; background: none; color: #7dd3fc; font: inherit; cursor: pointer; }
+/* الدليل بلون مختلف عن الذكر */
+.dhikr__dalil { margin-top: 16px; padding: 16px; border-radius: 16px; background: #7dd3fc14; color: #7dd3fc; font-family: "Amiri", serif; font-size: 20px; line-height: 2.1; white-space: pre-line; }

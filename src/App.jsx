@@ -11,7 +11,7 @@ import QuranPage from "./features/quran/pages/QuranPage";
 import BookmarksPage from "./features/quran/pages/BookmarksPage";
 import JuzPage from "./features/quran/pages/JuzPage";
 import TasbihPage from "./features/tasbih/pages/TasbihPage";
-
+import AdhkarPage from "./features/adhkar/pages/AdhkarPage";
 function App() {
   // الصفحة المعروضة، وnavigate بتنقلنا وبتتذكر الترتيب
   const [page, navigate] = useAppNavigation("times");
@@ -37,6 +37,7 @@ function App() {
         {page === "juz" && <JuzPage />}
         {page === "favorites" && <QuranPage onlyFavorites />}
         {page === "bookmarks" && <BookmarksPage />}
+        {page === "adhkar" && <AdhkarPage />}
         {page === "tasbih" && <TasbihPage />}
       </Container>
     </div>

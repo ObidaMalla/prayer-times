@@ -1,0 +1,39 @@
+.adhkar { max-width: 700px; margin: 0 auto; text-align: center; color: #ffd782; }
+
+/* الخلفية: طبقة ثابتة ورا المحتوى */
+.adhkar::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  /* طبقة غامقة فوق الصورة مشان الكتابة تضل واضحة */
+  background: linear-gradient(rgba(7,10,24,0.55), rgba(7,10,24,0.75)), url("/adhkar/background.png") center / cover;
+  animation: adhkar-move 25s ease-in-out infinite alternate;
+}
+/* بتقرب وبتمشي على مهل، وبترجع */
+@keyframes adhkar-move {
+  from { transform: scale(1.05) translateX(0); }
+  to { transform: scale(1.2) translateX(3%); }
+}
+
+.adhkar__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.adhkar__tile {
+  display: flex; flex-direction: column; gap: 10px; padding: 10px;
+  border: 1px solid #e0b97366; border-radius: 24px; background: #12162b;
+  color: #f7ecd2; font: inherit; font-weight: bold; cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s;
+  /* backwards: بعد ما تخلص الحركة بيضل الـ hover شغال */
+  animation: from-right 0.8s cubic-bezier(0.25, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 150ms);
+}
+/* المربعات الزوجية بتيجي من اليسار */
+.adhkar__tile:nth-child(even) { animation-name: from-left; }
+.adhkar__tile:hover { transform: translateY(-6px); border-color: #ffd782; }
+.adhkar__tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+
+@keyframes from-right { from { opacity: 0; transform: translateX(100vw); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-100vw); } }
+
+@media (max-width: 600px) { .adhkar__grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* لمين مطفي الحركات بجهازه */
+@media (prefers-reduced-motion: reduce) { .adhkar::before, .adhkar__tile { animation: none; } }
