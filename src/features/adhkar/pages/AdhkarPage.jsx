@@ -4,6 +4,8 @@ import AdhkarReader from "../components/AdhkarReader";
 import { morning } from "../data/morning";
 import { evening } from "../data/evening";
 import { sleep } from "../data/sleep";
+import { prayer } from "../data/prayer";
+import Treasures from "../components/Treasures";
 // key هو نفسه اسم الصورة بمجلد public/adhkar
 const categories = [
   { key: "morning", label: "أذكار الصباح" },
@@ -43,8 +45,21 @@ export default function AdhkarPage() {
         items={sleep}
         onBack={() => setSelected(null)}
       />
+    );}
+     if (selected === "prayer") {
+    return (
+      <AdhkarReader
+        title="أذكار بعد الصلاة"
+        items={prayer}
+        onBack={() => setSelected(null)}
+      />
     );
   }
+  if (selected === "treasures") {
+  return <Treasures onBack={() => setSelected(null)} />;
+}
+ 
+
   return (
     <div className="adhkar" dir="rtl">
       <h2>الأذكار</h2>

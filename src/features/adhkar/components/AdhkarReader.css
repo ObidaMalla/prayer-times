@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Scheherazade+New:wght@500;700&display=swap");
 
 .dhikr {
   position: fixed; inset: 0; z-index: 50; isolation: isolate; overflow: hidden;
@@ -6,12 +6,12 @@
   background: var(--bg); color: var(--ink); text-align: center;
 }
 
-/* الصبح: سما فاتحة وشمس طالعة */
+/* الصبح: فجر بيفتح على سما دهبية */
 .dhikr--morning {
-  --bg: linear-gradient(#8fd0f4, #d9f0fb 45%, #ffe3b3);
-  --ink: #3a2a12; --card: #ffffffc4; --accent: #b4540a; --on: #fff;
-  --orb: radial-gradient(circle, #fffbe0 30%, #ffc83d 65%, #ffc83d00 72%);
-  --hill: #7fb56a;
+  --bg: linear-gradient(#5b8fd6, #9fd0f2 35%, #ffe0c2 68%, #ffc58a);
+  --ink: #3a2a12; --card: #fffaf0c9; --accent: #b4540a; --on: #fff;
+  --orb: radial-gradient(circle, #fff 18%, #ffe27a 36%, #ffb63d 50%, #ffc85a66 58%, #ffc85a00 72%);
+  --hill: linear-gradient(#8fbf6a, #3f7a4c);
 }
 /* المسا: غروب */
 .dhikr--evening {
@@ -27,6 +27,13 @@
   --orb: radial-gradient(circle at 68% 38%, transparent 30%, #f4f1d0 31% 46%, #f4f1d000 62%);
   --hill: #070b22;
 }
+/* بعد الصلاة: أخضر هادي */
+.dhikr--prayer {
+  --bg: linear-gradient(#0d3b3a, #1c6b5a 60%, #d9b77a);
+  --ink: #fffaf0; --card: #082b2ac7; --accent: #ffd873; --on: #0d3b3a;
+  --orb: radial-gradient(circle, #ffe9a866, transparent 65%);
+  --hill: transparent;
+}
 
 /* الشمس أو القمر، والتلال */
 .dhikr__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -34,13 +41,55 @@
   content: ""; position: absolute; width: 190px; height: 190px;
   background: var(--orb); animation: float 6s ease-in-out infinite alternate;
 }
-.dhikr--morning .dhikr__sky::before { top: 30px; left: -30px; }
 .dhikr--evening .dhikr__sky::before { bottom: 17%; left: 10%; }
 .dhikr--sleep .dhikr__sky::before { top: 40px; left: -10px; }
 .dhikr__sky::after {
   content: ""; position: absolute; inset: auto 0 0; height: 30%; background: var(--hill);
   clip-path: polygon(0 45%, 18% 20%, 36% 50%, 58% 12%, 78% 42%, 100% 22%, 100% 100%, 0 100%);
 }
+
+/* ===== خلفية الصباح: ناعمة وكلها حركة ===== */
+.dhikr--morning { animation: daybreak 7s ease-out; }
+
+/* الشمس بتطلع وبعدين بتتنفس */
+.dhikr--morning .dhikr__sky::before {
+  top: 0; left: -60px; width: 260px; height: 260px;
+  animation: sunrise 6s ease-out, glow 4s ease-in-out 6s infinite alternate;
+}
+/* تلال على شكل موج، كل طبقة بسرعة */
+.dhikr--morning .dhikr__sky::after {
+  height: 24%; clip-path: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%234f9463' d='M0 130C100 100 200 100 300 130S500 160 600 130V200H0Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%237db56c' d='M0 90C100 130 200 130 300 90S500 50 600 90V200H0Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%23b5d58a' d='M0 60C100 20 200 20 300 60S500 100 600 60V200H0Z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: 0 bottom;
+  background-size: 600px 100%, 500px 100%, 700px 100%;
+  animation: waves 40s linear infinite;
+}
+/* عصافير عم تطير */
+.dhikr--morning .dhikr__sky {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cpath fill='none' stroke='%233a4a66' stroke-width='2.5' stroke-linecap='round' d='M5 20q8-9 15 0q7-9 15 0M50 32q6-7 11 0q5-7 11 0'/%3E%3C/svg%3E") no-repeat;
+  animation: birds 18s linear infinite;
+}
+/* غيوم ضبابية */
+.dhikr--morning::after {
+  content: ""; position: absolute; z-index: -2; pointer-events: none;
+  top: 0; left: -50%; width: 200%; height: 60%;
+  background:
+    radial-gradient(ellipse 130px 40px at 25% 30%, #fff, transparent),
+    radial-gradient(ellipse 180px 50px at 55% 65%, #ffffffb3, transparent),
+    radial-gradient(ellipse 110px 35px at 78% 18%, #ffffffd9, transparent);
+  animation: clouds 30s ease-in-out infinite alternate;
+}
+/* حبات ضو طالعة لفوق */
+.dhikr--morning::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle 4px at 30px 40px, #fff9c4, transparent),
+    radial-gradient(circle 3px at 120px 150px, #ffe08a, transparent),
+    radial-gradient(circle 5px at 200px 90px, #ffffffb3, transparent);
+  background-size: 240px 220px;
+  animation: rise 14s linear infinite;
+}
+
 .dhikr--sleep .dhikr__sky {
   background-image:
     radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
@@ -49,54 +98,176 @@
   background-size: 190px 170px, 230px 210px, 310px 260px;
 }
 
-/* العنوان والرجوع */
-.dhikr__head { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 14px 14px 8px; }
-.dhikr__head h2 { margin: 0; font: 700 2rem "Aref Ruqaa", serif; color: var(--accent); }
-.dhikr__page { font-weight: bold; }
-.dhikr button { font: inherit; cursor: pointer; border: none; }
-.dhikr__back, .dhikr__nav { width: 48px; height: 48px; border-radius: 16px; background: var(--card); color: var(--ink); font-size: 1.4rem !important; }
+/* ===== العناصر ===== */
+.dhikr { font-family: "IBM Plex Sans Arabic", sans-serif; }
+.dhikr button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.dhikr button:disabled { opacity: 0.3; cursor: default; }
+.dhikr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.dhikr__progress { height: 6px; margin: 0 24px; border-radius: 6px; background: var(--card); overflow: hidden; }
+/* الشريط العلوي ولوحة التحكم: نفس العرض ونفس الزجاج */
+.dhikr__head, .dhikr__dock {
+  box-sizing: border-box; width: calc(100% - 24px); max-width: 760px; margin: 12px auto;
+  background: var(--card); backdrop-filter: blur(16px);
+  border: 1px solid #ffffff4d; border-radius: 20px; box-shadow: 0 10px 30px #00000024;
+}
+.dhikr__head { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 8px; }
+.dhikr__head h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.dhikr__page { font-size: 0.85rem; opacity: 0.7; }
+.dhikr__progress { grid-column: 1 / -1; height: 4px; margin: 8px 6px 0; border-radius: 4px; background: #8884; overflow: hidden; }
 .dhikr__progress i { display: block; height: 100%; background: var(--accent); transition: width 0.5s; }
+
+.dhikr__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; justify-self: center; transition: background 0.2s; }
+.dhikr__icon:not(:disabled):hover { background: #8882 !important; }
+.dhikr__icon svg { width: 22px; height: 22px; }
 
 /* بطاقة الذكر */
 .dhikr__main { flex: 1; min-height: 0; }
 .dhikr__main .swiper { height: 100%; }
-.dhikr__slide { height: 100%; box-sizing: border-box; display: flex; padding: 16px; }
+.dhikr__slide { box-sizing: border-box; height: 100%; display: flex; padding: 4px 12px; }
 .dhikr__card {
-  box-sizing: border-box; width: 100%; max-width: 700px; max-height: 100%; margin: auto;
-  overflow-y: auto; padding: 28px 20px; border-radius: 32px;
-  background: var(--card); backdrop-filter: blur(10px); box-shadow: 0 12px 30px #0003;
+  position: relative; box-sizing: border-box; width: 100%; max-width: 760px; max-height: 100%; margin: auto;
+  overflow-y: auto; padding: 32px 28px; border-radius: 24px;
+  background: var(--paper, var(--card)); backdrop-filter: blur(16px); box-shadow: 0 16px 40px #00000026;
 }
-.dhikr__card p { margin: 0; font-family: "Amiri", serif; font-size: 34px; line-height: 2.2; white-space: pre-line; }
-.dhikr__card small { color: var(--accent); }
+.dhikr--morning { --paper: #fffdf8eb; }
+.dhikr__card p { margin: 0; font: 500 2.25rem/2 "Scheherazade New", "Amiri", serif; white-space: pre-line; }
+.dhikr__card--long p { font-size: 1.85rem; }
+.dhikr__card > small { display: block; margin-top: 16px; font-size: 0.85rem; color: var(--accent); }
 
-/* التكرار والدليل */
-.dhikr__tools { display: flex; justify-content: center; gap: 12px; }
-.dhikr__tools > * { padding: 8px 22px; border-radius: 30px; background: var(--card); color: var(--ink); }
-.dhikr__tools button { background: var(--accent); color: var(--on); font-weight: bold; }
+/* الدليل تحت الذكر */
+.dhikr__dalil { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: #e8f5ee; color: #15503a; text-align: start; font: 1.35rem/1.9 "Scheherazade New", serif; white-space: pre-line; animation: reveal 0.4s ease-out; }
+.dhikr__dalil strong { display: block; font: 600 0.9rem "IBM Plex Sans Arabic", sans-serif; color: #0e7a55; }
 
-/* العداد بالنص وحواليه السابق والتالي */
-.dhikr__bar { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); }
-.dhikr__nav:disabled { opacity: 0.35; cursor: default; }
-.dhikr__circle { position: relative; width: 140px; height: 140px; padding: 0; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 8px #ffffff26, 0 14px 30px #0005; }
+/* لوحة التحكم */
+.dhikr__dock { display: grid; grid-template-columns: 44px 1fr auto 1fr 44px; align-items: center; justify-items: center; gap: 8px; padding: 10px; margin-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.dhikr__info { display: flex; flex-direction: column; line-height: 1.5; }
+.dhikr__info small { font-size: 0.75rem; opacity: 0.65; }
+.dhikr__info b { font-size: 1.05rem; font-weight: 600; }
+.dhikr .dhikr__circle { position: relative; width: 92px; height: 92px; padding: 0; border-radius: 50%; background: var(--accent); color: var(--on); box-shadow: 0 8px 20px #00000033; }
 .dhikr__circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.dhikr__circle circle { fill: none; stroke: #88888840; stroke-width: 9; }
-.dhikr__circle circle + circle { stroke: var(--accent); transition: stroke-dasharray 0.3s; }
-.dhikr__circle span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.8rem; font-weight: bold; color: var(--accent); }
-.dhikr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dhikr__circle circle { fill: none; stroke: #ffffff45; stroke-width: 6; }
+.dhikr__circle circle + circle { stroke: var(--on); transition: stroke-dasharray 0.3s; }
+.dhikr__circle span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 700; }
 
-/* ورقة الدليل */
-.dhikr__overlay { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; background: #0008; }
-.dhikr__sheet { box-sizing: border-box; width: 100%; max-height: 70%; overflow-y: auto; padding: 20px; border-radius: 32px 32px 0 0; background: #fffaf0; color: #2b2110; font: 21px/2.1 "Amiri", serif; white-space: normal; animation: up 0.35s ease-out; }
-.dhikr__sheet div { white-space: pre-line; }
-.dhikr__sheet button { padding: 4px 20px; border-radius: 30px; background: #2b2110; color: #fffaf0; }
-
+@keyframes reveal { from { opacity: 0; translate: 0 -8px; } }
 @keyframes float { to { translate: 0 14px; } }
-@keyframes up { from { transform: translateY(100%); } }
+@keyframes sunrise { from { translate: 0 220px; opacity: 0.3; } }
+@keyframes clouds { to { translate: 18% 0; } }
+@keyframes daybreak { from { filter: brightness(0.45) saturate(0.6); } }
+@keyframes glow { to { scale: 1.12; } }
+@keyframes waves { to { background-position: 600px bottom, -500px bottom, 700px bottom; } }
+@keyframes birds { from { background-position: -100px 24%; } to { background-position: calc(100vw + 100px) 14%; } }
+@keyframes rise { to { background-position: 0 -440px; } }
 
 @media (max-width: 600px) {
-  .dhikr__card p { font-size: 26px; }
-  .dhikr__head h2 { font-size: 1.6rem; }
+  .dhikr__card { padding: 22px 16px; }
+  .dhikr__card p { font-size: 1.75rem; }
+  .dhikr__card--long p { font-size: 1.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .dhikr__sky::before, .dhikr__sheet { animation: none; } }
+/* ===== كل عنصر لحالو ===== */
+.dhikr__head, .dhikr__dock { background: none; border: 0; box-shadow: none; backdrop-filter: none; user-select: none; }
+.dhikr__head { row-gap: 10px; }
+.dhikr__head h2, .dhikr__page { justify-self: center; background: var(--card); border-radius: 30px; box-shadow: 0 6px 16px #0002; }
+.dhikr__head h2 { padding: 8px 24px; }
+.dhikr__page { padding: 6px 10px; opacity: 1; white-space: nowrap; }
+.dhikr__progress { height: 6px; background: var(--card); }
+.dhikr .dhikr__icon, .dhikr .dhikr__info { background: var(--card); box-shadow: 0 6px 16px #0002; }
+.dhikr .dhikr__icon { border-radius: 50%; }
+.dhikr .dhikr__info { box-sizing: border-box; min-width: 72px; padding: 6px 14px; border-radius: 18px; align-items: center; }
+.dhikr__dock { gap: 12px; padding: 0; grid-template-columns: repeat(5, auto); justify-content: center; }
+
+/* الشمس: قرص واضح وحواليه سطوع */
+.dhikr--morning .dhikr__sky::before { display: none; }
+.dhikr__sun {
+  position: absolute; top: 130px; left: 36px; z-index: -1; pointer-events: none;
+  width: 96px; height: 96px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 30%, #fff3a0 60%, #ffc62e);
+  animation: sun-up 5s ease-out, shine-sun 3s ease-in-out 5s infinite alternate;
+  box-shadow: 0 0 30px 12px #fff3a0, 0 0 80px 40px #ffd24ab3, 0 0 160px 90px #ffb63d66;
+}
+@keyframes sun-up { from { translate: 0 250px; opacity: 0.3; } }
+@keyframes shine-sun { to { box-shadow: 0 0 45px 20px #fff7b8, 0 0 120px 65px #ffd24acc, 0 0 240px 130px #ffb63d80; } }
+@media (max-width: 600px) { .dhikr__sun { width: 72px; height: 72px; left: 24px; } .dhikr__dock { gap: 8px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dhikr, .dhikr::before, .dhikr::after, .dhikr__sky, .dhikr__sky::before, .dhikr__sky::after, .dhikr__sun, .dhikr__dalil { animation: none !important; }
+}
+/* أشعة هادية حوالين الشمس */
+.dhikr__sun::before {
+  content: ""; position: absolute; inset: -70px; border-radius: 50%;
+  background: repeating-conic-gradient(#ffd873 0 6deg, transparent 6deg 30deg);
+  mask-image: radial-gradient(closest-side, transparent 45%, #000 50%, transparent 100%);
+  opacity: 0.7;
+  animation: sun-rays 40s linear infinite;
+}
+@keyframes sun-rays { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .dhikr__sun::before { animation: none; } }
+.dhikr__sun { animation: none; opacity: 0.8; background: #ffd873; box-shadow: 0 0 24px 8px #ffd87355; }
+
+/* ===== المسا ===== */
+/* الشمس عم تغيب */
+.dhikr--evening .dhikr__sky::before {
+  bottom: 12%; left: 8%; width: 230px; height: 230px;
+  animation: sunset 8s ease-out both;
+}
+/* تلال موج غامقة */
+.dhikr--evening .dhikr__sky::after {
+  height: 22%; clip-path: none; background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%2327102f' d='M0 120C100 80 200 80 300 120S500 160 600 120V200H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%235a2552' d='M0 70C100 120 200 120 300 70S500 20 600 70V200H0Z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-size: 600px 100%, 500px 100%;
+  animation: evening-waves 45s linear infinite;
+}
+/* عصافير راجعة */
+.dhikr--evening .dhikr__sky {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cpath fill='none' stroke='%23220d2c' stroke-width='2.5' stroke-linecap='round' d='M5 20q8-9 15 0q7-9 15 0M50 32q6-7 11 0q5-7 11 0'/%3E%3C/svg%3E") no-repeat;
+  animation: birds 22s linear infinite reverse;
+}
+
+/* ===== النجوم (مسا ونوم) ===== */
+.dhikr--evening::before, .dhikr--sleep::before {
+  content: ""; position: absolute; inset: 0 0 45%; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle 2px at 40px 60px, #fff, transparent),
+    radial-gradient(circle 1.5px at 150px 30px, #ffe9a8, transparent),
+    radial-gradient(circle 2px at 110px 140px, #fff, transparent);
+  background-size: 200px 180px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+/* ===== ضو فوق أذكار الصلاة ===== */
+.dhikr--prayer .dhikr__sky::before { top: 40px; left: calc(50% - 95px); }
+
+/* ===== رسمة التخت والسجادة ===== */
+.dhikr__scene { flex-shrink: 0; height: clamp(110px, 22dvh, 190px); margin-top: 6px; }
+.dhikr__scene svg { width: 100%; height: 100%; }
+.scene__beads { animation: beads 2s linear infinite; }
+.scene__lamp { animation: twinkle 2.5s ease-in-out infinite alternate; }
+
+@keyframes sunset { from { translate: 0 -120px; } }
+@keyframes evening-waves { to { background-position: 600px bottom, -500px bottom; } }
+@keyframes twinkle { from { opacity: 0.35; } }
+@keyframes beads { to { stroke-dashoffset: 14; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dhikr__scene *, .dhikr--evening::before, .dhikr--sleep::before { animation: none !important; }
+}
+
+/* الهلال: دائرة فاضية وظل من جوا، هيك ما بينقص من الأطراف */
+.dhikr--sleep .dhikr__sky::before {
+  top: 40px; left: 40px; width: 84px; height: 84px; border-radius: 50%;
+  background: none;
+  box-shadow: inset -22px 8px 0 0 #f4f1d0;
+  filter: drop-shadow(0 0 16px #f4f1d099);
+}
+/* قمر بدر مع فوهات وهالة ناعمة */
+.dhikr--sleep .dhikr__sky::before {
+  /* كل radial-gradient صغير هو فوهة، والأخير لون القمر */
+  background:
+    radial-gradient(circle at 35% 35%, #d9d5b0 9%, transparent 10%),
+    radial-gradient(circle at 65% 55%, #d9d5b0 13%, transparent 14%),
+    radial-gradient(circle at 40% 72%, #d9d5b0 7%, transparent 8%),
+    #f4f1d0;
+  box-shadow: 0 0 30px 8px #f4f1d055; /* الهالة */
+  filter: none;
+}

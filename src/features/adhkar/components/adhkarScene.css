@@ -1,0 +1,48 @@
+/* المشهد تحت الشريط العلوي */
+.ascene { height: 22dvh; flex-shrink: 0; }
+.ascene svg { width: 100%; height: 100%; }
+.ascene .glow { animation: lamp-glow 3s ease-in-out infinite alternate; }
+/* حبات المسبحة بتضوي وحدة ورا التانية */
+.ascene .bead { fill: #7a5a2a; animation: bead 3s linear infinite; animation-delay: calc(var(--i) * 0.3s); }
+@keyframes bead { 0%, 12% { fill: #ffe27a; } 20%, 100% { fill: #7a5a2a; } }
+@keyframes lamp-glow { to { opacity: 0.15; } }
+
+/* ===== المسا: شمس الغروب وأشعتها ===== */
+.dhikr--evening .dhikr__sky::before { display: none; }
+.dhikr--evening .dhikr__sun {
+  background: #ff9a52; opacity: 0.85; box-shadow: 0 0 30px 10px #ff9a5255;
+  animation: sun-set 5s ease-out;
+}
+.dhikr--evening .dhikr__sun::before {
+  content: ""; position: absolute; inset: -70px; border-radius: 50%;
+  background: repeating-conic-gradient(#ffb070 0 6deg, transparent 6deg 30deg);
+  mask-image: radial-gradient(closest-side, transparent 45%, #000 50%, transparent);
+  opacity: 0.6; animation: spin-rays 40s linear infinite;
+}
+/* غيوم الغروب */
+.dhikr--evening::after {
+  content: ""; position: absolute; z-index: -2; top: 0; left: -50%; width: 200%; height: 60%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 150px 30px at 30% 40%, #ff9a8a99, transparent),
+    radial-gradient(ellipse 200px 40px at 62% 65%, #ffb37a80, transparent);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+@keyframes sun-set { from { translate: 0 -100px; } }
+@keyframes spin-rays { to { rotate: 360deg; } }
+@keyframes drift { to { translate: 18% 0; } }
+
+/* ===== بعد الصلاة: جو المسجد ===== */
+.dhikr--prayer {
+  --bg: radial-gradient(ellipse at 50% 0, #2f8f7f, #0f4c45 55%, #072b29);
+  --ink: #fdf6e3; --card: #0a3a35d9; --accent: #e8c170; --on: #10302b;
+}
+/* زخرفة ناعمة عم تتحرك */
+.dhikr--prayer .dhikr__sky {
+  background: radial-gradient(circle, transparent 18px, #e8c17022 19px 20px, transparent 21px) 0 0 / 60px 60px;
+  animation: pattern 20s linear infinite;
+}
+@keyframes pattern { to { background-position: 60px 60px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ascene *, .dhikr--evening .dhikr__sun, .dhikr--evening .dhikr__sun::before, .dhikr--evening::after, .dhikr--prayer .dhikr__sky { animation: none !important; }
+}
