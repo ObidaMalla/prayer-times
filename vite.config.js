@@ -13,8 +13,8 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate", // التحديثات بتنزل لحالها
       manifest: {
-       name: "صِلة: صلاة وقرآن",// اسم التطبيق
-short_name: "صِلة",
+        name: "صِلة: صلاة وقرآن", // اسم التطبيق
+        short_name: "صِلة",
         lang: "ar",
         dir: "rtl",
         start_url: "/",
@@ -25,6 +25,9 @@ short_name: "صِلة",
           { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
         ],
+      },
+      workbox: {
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 ميغا
       },
     }),
   ],
