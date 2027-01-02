@@ -8,6 +8,8 @@ import JabalDhahab from "./DhikrPages/JabalDhahab";
 import Thaqilatan from "./DhikrPages/Thaqilatan";
 import { AzamAjr } from "./DhikrPages/azamAjr";
 import Najat from "./DhikrPages/Najat";
+import BinaaJanna from "./DhikrPages/BinaaJanna";
+import ZiyadaHasanat from "./DhikrPages/ZiyadaHasanat";
 // محتوى الأقسام، المفتاح هو عنوان القسم
 const contents = {
   "أسعد الناس بشفاعة النبي ﷺ": {
@@ -123,6 +125,12 @@ export default function Treasures({ onBack }) {
   }
     if (open === "النجاة من النار") {
     return <Najat onBack={() => setOpen(null)} />;
+  }
+    if (open === "بناء الجنة وغراسها") {
+    return <BinaaJanna onBack={() => setOpen(null)} />;
+  }
+    if (open === "زيادة الحسنات وتكثيرها") {
+    return <ZiyadaHasanat onBack={() => setOpen(null)} />;
   }
   return (
     <div className="treasures" dir="rtl">
